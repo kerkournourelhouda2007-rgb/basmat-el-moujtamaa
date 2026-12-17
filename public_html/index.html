@@ -13,7 +13,6 @@
             --primary-hover: #1D4ED8;
             --primary-light: #DBEAFE;
             --accent-sky: #60A5FA;
-            --gold: #D4AF37;
             --bg: #F1F5F9;
             --white: #FFFFFF;
             --text: #1E293B;
@@ -170,16 +169,6 @@
             padding: 4.5rem 5%;
             border-bottom: 4px solid var(--primary);
             overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            opacity: 0.1;
-            pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-width='1.5'%3E%3Cpath d='M70 30c-22 0-38 17-38 40 0 26 14 44 38 44'/%3E%3Cpath d='M70 38c-17 0-30 14-30 32 0 21 11 36 30 36'/%3E%3Cpath d='M70 46c-13 0-22 10-22 24 0 16 8 28 22 28'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 140px 140px;
         }
 
         .hero-content {
@@ -443,10 +432,6 @@
             cursor: pointer;
         }
 
-        .btn-reset-filter:hover {
-            background: #CBD5E1;
-        }
-
         .events-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -501,7 +486,7 @@
             padding: 2.4rem;
             border-radius: 16px;
             border: 1px solid rgba(96, 165, 250, 0.35);
-            max-width: 650px;
+            max-width: 680px;
             margin: 0 auto;
         }
 
@@ -519,7 +504,21 @@
             margin-bottom: 1.4rem;
         }
 
-        .register-box input {
+        .input-group-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .input-group-row input {
+            flex: 1;
+            margin-bottom: 0 !important;
+            min-width: 200px;
+        }
+
+        .register-box input,
+        .register-box textarea {
             width: 100%;
             padding: 11px 14px;
             margin-bottom: 0.95rem;
@@ -528,7 +527,47 @@
             font-size: 0.95rem;
         }
 
-        .register-box button {
+        .register-box textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .btn-helper {
+            background: rgba(96, 165, 250, 0.2);
+            color: var(--primary-light);
+            border: 1px solid var(--accent-sky);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-helper:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-reason-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-sky);
+            border: 1px dashed var(--accent-sky);
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 0.9rem;
+            text-align: center;
+        }
+
+        .btn-reason-toggle:hover {
+            background: rgba(96, 165, 250, 0.2);
+        }
+
+        .register-box button[type="submit"] {
             width: 100%;
             padding: 12px;
             background: linear-gradient(135deg, var(--primary), #3B82F6);
@@ -614,6 +653,117 @@
             font-size: 1.3rem;
             cursor: pointer;
             color: var(--muted);
+        }
+
+        /* نافذة الترحيب المزخرفة باللون الأزرق والبصمات */
+        .welcome-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeInWelcome 0.3s ease;
+        }
+
+        @keyframes fadeInWelcome {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .welcome-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(145deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+            color: #FFFFFF;
+            border-radius: 22px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 2px solid rgba(147, 197, 253, 0.65);
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.45), inset 0 0 0 6px rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            animation: popInWelcome 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes popInWelcome {
+            from { transform: scale(0.82); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .welcome-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.14;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2393C5FD' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M60 22c-20 0-34 15-34 36 0 23 13 40 34 40'/%3E%3Cpath d='M60 30c-15 0-27 12-27 28 0 19 10 33 27 33'/%3E%3Cpath d='M60 38c-11 0-19 9-19 20 0 14 7 25 19 25'/%3E%3Cpath d='M60 46c-6 0-11 5-11 12 0 9 4 17 11 17'/%3E%3Cpath d='M68 24c15 5 26 19 26 36 0 16-7 29-18 35'/%3E%3Cpath d='M68 33c11 4 18 14 18 27 0 12-5 22-12 27'/%3E%3Cpath d='M68 42c6 3 10 10 10 18 0 8-3 15-7 19'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 120px 120px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-fingerprint-badge {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 1.1rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 2px solid #93C5FD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 22px rgba(96, 165, 250, 0.55);
+        }
+
+        .welcome-ornament {
+            color: #93C5FD;
+            font-size: 0.95rem;
+            letter-spacing: 6px;
+            margin-bottom: 0.45rem;
+        }
+
+        .welcome-card h3 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 0.65rem;
+        }
+
+        .welcome-card p {
+            color: #DBEAFE;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-name-highlight {
+            color: #93C5FD;
+            font-weight: 800;
+        }
+
+        .btn-welcome-close {
+            background: #FFFFFF;
+            color: #1D4ED8;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-welcome-close:hover {
+            background: #EFF6FF;
+            transform: translateY(-2px);
         }
 
         footer {
@@ -706,9 +856,21 @@
             <h3>تسجيل جديد</h3>
             <p>املأ معلوماتك لتقديم طلب انضمام إلى النادي.</p>
             <form id="registerForm">
-                <input type="text" id="regName" placeholder="الاسم واللقب" required>
+                <div class="input-group-row">
+                    <input type="text" id="regName" placeholder="الاسم واللقب" required>
+                    <button type="button" class="btn-helper" onclick="convertRegNameToFrench()">تحويل للفرنسية MAJUSCULE</button>
+                </div>
                 <input type="text" id="regMajor" placeholder="التخصص والمستوى الدراسي" required>
                 <input type="tel" id="regPhone" placeholder="رقم الهاتف" required>
+                <input type="email" id="regEmail" placeholder="البريد الإلكتروني (example@gmail.com)" required>
+
+                <button type="button" class="btn-reason-toggle" onclick="toggleReasonField()" dir="ltr">
+                    Pourquoi voulez-vous nous rejoindre ? (اضغط لكتابة السبب)
+                </button>
+                <div id="reasonWrapper" style="display:none;">
+                    <textarea id="regReason" dir="ltr" placeholder="Écrivez ici pourquoi vous voulez rejoindre le club..."></textarea>
+                </div>
+
                 <button type="submit" id="regSubmitBtn">إرسال الطلب</button>
             </form>
         </div>
@@ -752,6 +914,34 @@
         </div>
     </div>
 
+    <!-- نافذة الترحيب المزخرفة باللون الأزرق والبصمات -->
+    <div class="welcome-backdrop" id="welcomeModal">
+        <div class="welcome-card">
+            <div class="welcome-content">
+                <div class="welcome-fingerprint-badge">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                        <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                        <path d="M2 12a10 10 0 0 1 18-6"/>
+                        <path d="M2 16h.01"/>
+                        <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                        <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                        <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                        <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                    </svg>
+                </div>
+                <div class="welcome-ornament">✦ ❖ ✦</div>
+                <h3>مرحباً بك في النادي!</h3>
+                <p>
+                    شكراً لتسجيلك معنا يا <span id="welcomeUserName" class="welcome-name-highlight">عضونا الجديد</span>.<br>
+                    وصل طلبك إلى إدارة <strong>نادي بصمة مجتمع</strong>، ويسعدنا انضمامك لصناعة بصمة وأثر إيجابي معاً.
+                </p>
+                <button type="button" class="btn-welcome-close" onclick="closeWelcomeModal()">تم، شكراً</button>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <p><span>نادي بصمة مجتمع</span> • جامعة سعيدة</p>
     </footer>
@@ -785,6 +975,54 @@
             name: "قائد الفريق",
             bio: "تعريف بسيط بقائد الفريق ودوره في قيادة وتنسيق أنشطة النادي.",
             photo: ""
+        };
+
+        const ARABIC_TO_LATIN = {
+            'ا': 'A', 'أ': 'A', 'إ': 'I', 'آ': 'AA', 'ى': 'A', 'ء': '',
+            'ب': 'B', 'ت': 'T', 'ث': 'TH', 'ج': 'DJ', 'ح': 'H', 'خ': 'KH',
+            'د': 'D', 'ذ': 'DH', 'ر': 'R', 'ز': 'Z', 'س': 'S', 'ش': 'CH',
+            'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'A', 'غ': 'GH',
+            'ف': 'F', 'ق': 'Q', 'ك': 'K', 'ل': 'L', 'م': 'M', 'ن': 'N',
+            'ه': 'H', 'ة': 'A', 'و': 'OU', 'ؤ': 'OU', 'ي': 'I', 'ئ': 'I',
+            ' ': ' ', '-': '-'
+        };
+
+        function toFrenchMajuscule(text = '') {
+            let result = '';
+            for (const ch of text.trim()) {
+                if (Object.prototype.hasOwnProperty.call(ARABIC_TO_LATIN, ch)) {
+                    result += ARABIC_TO_LATIN[ch];
+                } else if (/[a-zA-Z0-9\s\-]/.test(ch)) {
+                    result += ch;
+                }
+            }
+            return result.replace(/\s+/g, ' ').trim().toUpperCase();
+        }
+
+        window.convertRegNameToFrench = function() {
+            const input = document.getElementById('regName');
+            const converted = toFrenchMajuscule(input.value);
+            if (converted) {
+                input.value = converted;
+                input.dir = 'ltr';
+            }
+        };
+
+        window.toggleReasonField = function() {
+            const wrapper = document.getElementById('reasonWrapper');
+            wrapper.style.display = wrapper.style.display === 'none' ? 'block' : 'none';
+            if (wrapper.style.display === 'block') {
+                document.getElementById('regReason').focus();
+            }
+        };
+
+        window.showWelcomeModal = function(name) {
+            document.getElementById('welcomeUserName').textContent = name || 'عضونا الجديد';
+            document.getElementById('welcomeModal').style.display = 'flex';
+        };
+
+        window.closeWelcomeModal = function() {
+            document.getElementById('welcomeModal').style.display = 'none';
         };
 
         let allEvents = [];
@@ -849,7 +1087,6 @@
 
         async function loadPublicSite() {
             try {
-                // 1. الرئيس كما هو
                 const leaderSnap = await getDoc(doc(db, "club_settings", "leader"));
                 const leader = leaderSnap.exists() ? leaderSnap.data() : defaultLeader;
 
@@ -864,7 +1101,6 @@
                     </div>
                 `;
 
-                // 2. الأعضاء مقسمون حسب الرتبة: نائب الرئيس -> أعضاء رئيسيون -> أعضاء عاديون
                 const membersSnap = await getDocs(collection(db, "members"));
                 const vicePresidents = [];
                 const mainMembers = [];
@@ -929,7 +1165,6 @@
 
                 document.getElementById('membersContainer').innerHTML = membersHtml;
 
-                // 3. المناسبات مرتبة حسب التاريخ (الأحدث أولاً)
                 const eventsSnap = await getDocs(collection(db, "events"));
                 allEvents = [];
                 eventsSnap.forEach(d => allEvents.push(d.data()));
@@ -948,16 +1183,23 @@
             btn.disabled = true;
             btn.textContent = 'جاري الإرسال...';
 
+            const rawName = document.getElementById('regName').value.trim();
+
             try {
                 await addDoc(collection(db, "registrations"), {
-                    name: document.getElementById('regName').value.trim(),
+                    name: rawName,
+                    frenchName: toFrenchMajuscule(rawName),
                     major: document.getElementById('regMajor').value.trim(),
                     phone: document.getElementById('regPhone').value.trim(),
+                    email: document.getElementById('regEmail').value.trim(),
+                    reason: document.getElementById('regReason').value.trim(),
                     date: new Date().toLocaleDateString('ar-DZ'),
                     createdAt: serverTimestamp()
                 });
-                alert('تم إرسال طلب التسجيل بنجاح! سيصل مباشرة إلى لوحة الإدارة.');
+                showWelcomeModal(rawName);
                 this.reset();
+                document.getElementById('regName').dir = 'rtl';
+                document.getElementById('reasonWrapper').style.display = 'none';
             } catch (err) {
                 alert('حدث خطأ أثناء الإرسال.');
                 console.error(err);
