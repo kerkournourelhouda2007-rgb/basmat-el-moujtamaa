@@ -55,7 +55,7 @@
         .brand img {
             width: 46px;
             height: 46px;
-            border-radius: 50%;
+            border-radius: 10px;
             object-fit: contain;
             background: var(--white);
             padding: 3px;
@@ -105,7 +105,7 @@
         }
 
         .container {
-            max-width: 1160px;
+            max-width: 1180px;
             margin: 2rem auto;
             padding: 0 5%;
         }
@@ -143,6 +143,11 @@
             border-radius: 14px;
             padding: 1.5rem;
             box-shadow: 0 5px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-grid .card {
+            margin-bottom: 0;
         }
 
         .card h3 {
@@ -165,6 +170,8 @@
 
         .form-group input[type="text"],
         .form-group input[type="date"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
         .form-group select,
         .form-group textarea {
             width: 100%;
@@ -190,14 +197,78 @@
             resize: vertical;
         }
 
+        .input-with-btn {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .input-with-btn input {
+            flex: 1;
+        }
+
+        .btn-translate {
+            background: #EFF6FF;
+            color: var(--primary-hover);
+            border: 1px solid var(--primary);
+            padding: 9px 11px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-translate:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
         .preview-thumb {
             margin-top: 8px;
-            width: 72px;
-            height: 72px;
+            width: 82px;
+            height: 82px;
             border-radius: 10px;
             object-fit: cover;
             border: 1px solid var(--border);
             display: none;
+        }
+
+        .multi-preview-wrap {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .multi-thumb-box {
+            position: relative;
+            width: 76px;
+            height: 76px;
+        }
+
+        .multi-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .remove-thumb-btn {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: var(--danger);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1;
         }
 
         .btn-row {
@@ -233,7 +304,7 @@
         }
 
         .btn-edit {
-            background: var(--success);
+            background: var(--primary-hover);
             color: var(--white);
             border: none;
             padding: 5px 10px;
@@ -241,6 +312,36 @@
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
+        }
+
+        .btn-accept {
+            background: var(--success);
+            color: var(--white);
+            border: none;
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-accept:hover {
+            background: #047857;
+        }
+
+        .btn-email {
+            background: #0284C7;
+            color: var(--white);
+            border: none;
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-email:hover {
+            background: #0369A1;
         }
 
         .btn-danger {
@@ -252,6 +353,13 @@
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
         }
 
         .list-items {
@@ -299,6 +407,10 @@
             display: flex;
             gap: 6px;
             flex-shrink: 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
         }
 
         table {
@@ -356,20 +468,22 @@
 
         <div id="adminDashboard" style="display:none;">
             <div class="panel-grid">
-                <!-- الرئيس (قائد الفريق) كما هو -->
                 <div class="card">
                     <h3>بيانات الرئيس (قائد الفريق)</h3>
                     <form id="leaderForm" onsubmit="saveLeader(event)">
                         <div class="form-group">
                             <label for="leaderName">الاسم واللقب</label>
-                            <input type="text" id="leaderName" required>
+                            <div class="input-with-btn">
+                                <input type="text" id="leaderName" required>
+                                <button type="button" class="btn-translate" onclick="translateInputToFrench('leaderName')">MAJUSCULE</button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="leaderBio">نبذة تعريفية</label>
                             <textarea id="leaderBio" required></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="leaderPhotoFile">اختر صورة الرئيس من الجهاز</label>
+                            <label for="leaderPhotoFile">اختر صورة الرئيس من الجهاز (مربعة)</label>
                             <input type="file" id="leaderPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'leader')">
                             <img id="leaderPreview" class="preview-thumb" alt="معاينة صورة الرئيس">
                         </div>
@@ -377,14 +491,16 @@
                     </form>
                 </div>
 
-                <!-- الأعضاء (نائب الرئيس، أعضاء رئيسيون، أعضاء عاديون + تعديل وحذف) -->
                 <div class="card">
                     <h3 id="memberFormTitle">إضافة عضو جديد</h3>
                     <form id="memberForm" onsubmit="saveMember(event)">
                         <input type="hidden" id="editingMemberId">
                         <div class="form-group">
                             <label for="memberName">اسم العضو</label>
-                            <input type="text" id="memberName" required>
+                            <div class="input-with-btn">
+                                <input type="text" id="memberName" required>
+                                <button type="button" class="btn-translate" onclick="translateInputToFrench('memberName')">MAJUSCULE</button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="memberRole">الرتبة / الفئة</label>
@@ -399,7 +515,7 @@
                             <input type="text" id="memberBio" required>
                         </div>
                         <div class="form-group">
-                            <label for="memberPhotoFile">اختر صورة العضو من الجهاز (اختياري)</label>
+                            <label for="memberPhotoFile">اختر صورة العضو من الجهاز (مربعة - اختياري)</label>
                             <input type="file" id="memberPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'member')">
                             <img id="memberPreview" class="preview-thumb" alt="معاينة صورة العضو">
                         </div>
@@ -411,7 +527,6 @@
                     <div id="membersListAdmin" class="list-items"></div>
                 </div>
 
-                <!-- المناسبات والأنشطة مع التاريخ -->
                 <div class="card">
                     <h3>إضافة مناسبة أو نشاط</h3>
                     <form id="eventForm" onsubmit="addEvent(event)">
@@ -428,9 +543,9 @@
                             <textarea id="eventDesc" required></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="eventPhotoFile">اختر صورة المناسبة من الجهاز (اختياري)</label>
-                            <input type="file" id="eventPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'event')">
-                            <img id="eventPreview" class="preview-thumb" alt="معاينة صورة المناسبة">
+                            <label for="eventPhotoFile">اختر صورة أو أكثر للمناسبة من الجهاز</label>
+                            <input type="file" id="eventPhotoFile" accept="image/*" multiple onchange="handleEventFilesSelect(event)">
+                            <div id="eventPreviewList" class="multi-preview-wrap"></div>
                         </div>
                         <button type="submit" id="addEventBtn" class="btn-primary">نشر المناسبة</button>
                     </form>
@@ -439,11 +554,36 @@
             </div>
 
             <div class="card">
+                <h3>بيانات التواصل (الهاتف، البريد، فيسبوك، إنستغرام)</h3>
+                <form id="contactForm" onsubmit="saveContactInfo(event)">
+                    <div class="panel-grid" style="margin-bottom:0.8rem;">
+                        <div class="form-group">
+                            <label for="contactPhone">رقم الهاتف</label>
+                            <input type="tel" id="contactPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">البريد الإلكتروني</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactFacebook">فيسبوك</label>
+                            <input type="text" id="contactFacebook" placeholder="نادي بصمة المجتمع">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactInstagram">إنستغرام (اتركه فارغاً أو املأه ليظهر)</label>
+                            <input type="text" id="contactInstagram" placeholder="مثال: @basmat_club">
+                        </div>
+                    </div>
+                    <button type="submit" id="saveContactBtn" class="btn-primary">حفظ بيانات التواصل</button>
+                </form>
+            </div>
+
+            <div class="card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                     <h3>طلبات التسجيل الواردة من الزوار</h3>
                     <button type="button" class="btn-outline-blue" style="color:var(--primary); border-color:var(--primary);" onclick="loadRegistrations()">تحديث القائمة</button>
                 </div>
-                <div id="registrationsContainer"></div>
+                <div id="registrationsContainer" class="table-wrap"></div>
             </div>
         </div>
     </div>
@@ -478,8 +618,9 @@
 
         let currentLeaderPhoto = '';
         let currentMemberPhoto = '';
-        let currentEventPhoto = '';
+        let currentEventPhotos = [];
         let cachedMembers = [];
+        let cachedRegistrations = [];
 
         const ROLE_LABELS = {
             vice_president: 'نائب الرئيس',
@@ -493,7 +634,50 @@
             regular_member: 3
         };
 
-        function compressImage(file, maxWidth = 700, quality = 0.72) {
+        const ARABIC_TO_LATIN = {
+            'ا': 'A', 'أ': 'A', 'إ': 'I', 'آ': 'AA', 'ى': 'A', 'ء': '',
+            'ب': 'B', 'ت': 'T', 'ث': 'TH', 'ج': 'DJ', 'ح': 'H', 'خ': 'KH',
+            'د': 'D', 'ذ': 'DH', 'ر': 'R', 'ز': 'Z', 'س': 'S', 'ش': 'CH',
+            'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'A', 'غ': 'GH',
+            'ف': 'F', 'ق': 'Q', 'ك': 'K', 'ل': 'L', 'م': 'M', 'ن': 'N',
+            'ه': 'H', 'ة': 'A', 'و': 'OU', 'ؤ': 'OU', 'ي': 'I', 'ئ': 'I',
+            ' ': ' ', '-': '-'
+        };
+
+        function toFrenchMajuscule(arabicName = '') {
+            let result = '';
+            for (const ch of arabicName.trim()) {
+                if (Object.prototype.hasOwnProperty.call(ARABIC_TO_LATIN, ch)) {
+                    result += ARABIC_TO_LATIN[ch];
+                } else if (/[a-zA-Z0-9\s\-]/.test(ch)) {
+                    result += ch;
+                }
+            }
+            return result.replace(/\s+/g, ' ').trim().toUpperCase();
+        }
+
+        window.translateInputToFrench = function(inputId) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            const converted = toFrenchMajuscule(el.value);
+            if (converted) {
+                el.value = converted;
+                el.dir = 'ltr';
+            }
+        };
+
+        window.translateRegRowToFrench = function(regId) {
+            const reg = cachedRegistrations.find(r => r.id === regId);
+            if (!reg) return;
+            const french = toFrenchMajuscule(reg.name || '');
+            const spanEl = document.getElementById(`regFrench_${regId}`);
+            if (spanEl && french) {
+                spanEl.textContent = french;
+                spanEl.dir = 'ltr';
+            }
+        };
+
+        function compressImage(file, maxWidth = 650, quality = 0.7) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
                 reader.onload = (e) => {
@@ -532,12 +716,33 @@
                 const img = document.getElementById('memberPreview');
                 img.src = compressed;
                 img.style.display = 'block';
-            } else if (target === 'event') {
-                currentEventPhoto = compressed;
-                const img = document.getElementById('eventPreview');
-                img.src = compressed;
-                img.style.display = 'block';
             }
+        };
+
+        function renderEventThumbs() {
+            const wrap = document.getElementById('eventPreviewList');
+            wrap.innerHTML = currentEventPhotos.map((src, idx) => `
+                <div class="multi-thumb-box">
+                    <img src="${src}" alt="صورة مناسبة ${idx + 1}">
+                    <button type="button" class="remove-thumb-btn" onclick="removeEventPhoto(${idx})" title="حذف">✕</button>
+                </div>
+            `).join('');
+        }
+
+        window.removeEventPhoto = function(index) {
+            currentEventPhotos.splice(index, 1);
+            renderEventThumbs();
+        };
+
+        window.handleEventFilesSelect = async function(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+            for (const file of files) {
+                const compressed = await compressImage(file, 600, 0.68);
+                currentEventPhotos.push(compressed);
+            }
+            renderEventThumbs();
+            event.target.value = '';
         };
 
         window.unlockPanel = function(e) {
@@ -577,6 +782,19 @@
                         preview.style.display = 'block';
                     }
                 }
+
+                const contactSnap = await getDoc(doc(db, "club_settings", "contact"));
+                const contactData = contactSnap.exists() ? contactSnap.data() : {
+                    phone: "0664 78 79 60",
+                    email: "clupbasmatelmoujtamaa@gmail.com",
+                    facebook: "نادي بصمة المجتمع",
+                    instagram: ""
+                };
+                document.getElementById('contactPhone').value = contactData.phone || "0664 78 79 60";
+                document.getElementById('contactEmail').value = contactData.email || "clupbasmatelmoujtamaa@gmail.com";
+                document.getElementById('contactFacebook').value = contactData.facebook !== undefined ? contactData.facebook : "نادي بصمة المجتمع";
+                document.getElementById('contactInstagram').value = contactData.instagram || "";
+
                 await renderAdminMembers();
                 await renderAdminEvents();
                 await window.loadRegistrations();
@@ -607,6 +825,28 @@
             }
         };
 
+        window.saveContactInfo = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveContactBtn');
+            btn.disabled = true;
+            btn.textContent = 'جاري الحفظ...';
+            try {
+                await setDoc(doc(db, "club_settings", "contact"), {
+                    phone: document.getElementById('contactPhone').value.trim(),
+                    email: document.getElementById('contactEmail').value.trim(),
+                    facebook: document.getElementById('contactFacebook').value.trim(),
+                    instagram: document.getElementById('contactInstagram').value.trim()
+                });
+                alert('تم حفظ بيانات التواصل بنجاح!');
+            } catch (err) {
+                alert('حدث خطأ أثناء حفظ بيانات التواصل.');
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'حفظ بيانات التواصل';
+            }
+        };
+
         window.startEditMember = function(id) {
             const member = cachedMembers.find(m => m.id === id);
             if (!member) return;
@@ -632,6 +872,7 @@
 
         window.resetMemberForm = function() {
             document.getElementById('memberForm').reset();
+            document.getElementById('memberName').dir = 'rtl';
             document.getElementById('editingMemberId').value = '';
             currentMemberPhoto = '';
             document.getElementById('memberPreview').style.display = 'none';
@@ -726,11 +967,12 @@
                     title: document.getElementById('eventTitle').value.trim(),
                     date: document.getElementById('eventDate').value,
                     desc: document.getElementById('eventDesc').value.trim(),
-                    photo: currentEventPhoto
+                    photos: currentEventPhotos,
+                    photo: currentEventPhotos[0] || ''
                 });
                 document.getElementById('eventForm').reset();
-                currentEventPhoto = '';
-                document.getElementById('eventPreview').style.display = 'none';
+                currentEventPhotos = [];
+                renderEventThumbs();
                 await renderAdminEvents();
             } catch (err) {
                 alert('حدث خطأ أثناء نشر المناسبة.');
@@ -761,11 +1003,12 @@
 
             let html = '';
             eventsArr.forEach(ev => {
+                const count = Array.isArray(ev.photos) ? ev.photos.length : (ev.photo ? 1 : 0);
                 html += `
                     <div class="list-item">
                         <div>
                             <strong>${ev.title}</strong>
-                            <small>${ev.date ? 'التاريخ: ' + ev.date + ' — ' : ''}${ev.desc.substring(0, 60)}...</small>
+                            <small>${ev.date ? 'التاريخ: ' + ev.date + ' • ' : ''}صور: ${count} — ${ev.desc.substring(0, 55)}...</small>
                         </div>
                         <button type="button" class="btn-danger" onclick="deleteEvent('${ev.id}')">حذف</button>
                     </div>
@@ -778,22 +1021,38 @@
             const container = document.getElementById('registrationsContainer');
             const snap = await getDocs(collection(db, "registrations"));
             if (snap.empty) {
+                cachedRegistrations = [];
                 container.innerHTML = '<p class="empty-msg">لا توجد طلبات تسجيل حالياً.</p>';
                 return;
             }
+
+            cachedRegistrations = [];
+            snap.forEach(d => cachedRegistrations.push({ id: d.id, ...d.data() }));
+
             let rows = '';
-            snap.forEach(d => {
-                const item = d.data();
+            cachedRegistrations.forEach(item => {
                 rows += `
                     <tr>
-                        <td>${item.name}</td>
-                        <td>${item.major}</td>
-                        <td>${item.phone}</td>
+                        <td>
+                            <span id="regFrench_${item.id}">${item.name || ''}</span>
+                        </td>
+                        <td>${item.major || ''}</td>
+                        <td>${item.phone || ''}</td>
+                        <td dir="ltr" style="text-align:right;">${item.email || '<span style="color:#DC2626;">غير متوفر</span>'}</td>
+                        <td dir="ltr" style="text-align:right;">${item.reason || '-'}</td>
                         <td>${item.date || ''}</td>
-                        <td><button type="button" class="btn-danger" onclick="deleteReg('${d.id}')">حذف</button></td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" class="btn-translate" onclick="translateRegRowToFrench('${item.id}')">MAJUSCULE</button>
+                                <button type="button" class="btn-accept" onclick="acceptMemberDirect('${item.id}')">قبول</button>
+                                <button type="button" class="btn-email" onclick="sendMemberEmailDirect('${item.id}')">إيميل</button>
+                                <button type="button" class="btn-danger" onclick="deleteReg('${item.id}')">حذف</button>
+                            </div>
+                        </td>
                     </tr>
                 `;
             });
+
             container.innerHTML = `
                 <table>
                     <thead>
@@ -801,6 +1060,8 @@
                             <th>الاسم واللقب</th>
                             <th>التخصص والمستوى</th>
                             <th>رقم الهاتف</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>Pourquoi ?</th>
                             <th>التاريخ</th>
                             <th>إجراء</th>
                         </tr>
@@ -808,6 +1069,48 @@
                     <tbody>${rows}</tbody>
                 </table>
             `;
+        };
+
+        window.acceptMemberDirect = async function(regId) {
+            const reg = cachedRegistrations.find(r => r.id === regId);
+            if (!reg) return;
+
+            const frenchName = (toFrenchMajuscule(reg.name || '') || (reg.name || '')).toUpperCase();
+
+            try {
+                await addDoc(collection(db, "members"), {
+                    name: frenchName,
+                    arabicName: reg.name || '',
+                    email: reg.email || '',
+                    role: 'regular_member',
+                    bio: reg.major || 'عضو في النادي',
+                    photo: ''
+                });
+
+                await deleteDoc(doc(db, "registrations", regId));
+                await renderAdminMembers();
+                await window.loadRegistrations();
+                alert(`تم قبول "${frenchName}" وإضافته إلى الأعضاء.`);
+            } catch (err) {
+                alert('حدث خطأ أثناء القبول.');
+                console.error(err);
+            }
+        };
+
+        window.sendMemberEmailDirect = function(regId) {
+            const reg = cachedRegistrations.find(r => r.id === regId);
+            if (!reg) return;
+
+            if (!reg.email) {
+                alert('هذا الطلب لا يحتوي على بريد إلكتروني.');
+                return;
+            }
+
+            const frenchName = (toFrenchMajuscule(reg.name || '') || (reg.name || '')).toUpperCase();
+            const subject = "نادي بصمة مجتمع - BASMAT EL MOUJTAMAA";
+            const body = `مرحباً ${frenchName}،\n\nتم قبول طلب انضمامك إلى نادي بصمة مجتمع (جامعة سعيدة).\nنسعد بانضمامك إلينا!\n\nنادي بصمة مجتمع`;
+            const mailtoUrl = `mailto:${encodeURIComponent(reg.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(mailtoUrl, '_blank', 'noopener');
         };
 
         window.deleteReg = async function(id) {
