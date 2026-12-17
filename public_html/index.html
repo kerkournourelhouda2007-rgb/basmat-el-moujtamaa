@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة الإدارة | نادي بصمة مجتمع</title>
+    <title>نادي بصمة مجتمع | جامعة سعيدة</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -11,14 +11,13 @@
             --dark-2: #1E293B;
             --primary: #2563EB;
             --primary-hover: #1D4ED8;
+            --primary-light: #DBEAFE;
             --accent-sky: #60A5FA;
             --bg: #F1F5F9;
             --white: #FFFFFF;
             --text: #1E293B;
             --muted: #64748B;
             --border: #E2E8F0;
-            --danger: #DC2626;
-            --success: #059669;
         }
 
         * {
@@ -28,22 +27,35 @@
             font-family: 'Tajawal', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.07) 0, transparent 32%),
+                radial-gradient(circle at 88% 72%, rgba(15, 23, 42, 0.05) 0, transparent 36%);
             color: var(--text);
-            line-height: 1.7;
+            line-height: 1.75;
+            overflow-x: hidden;
         }
 
         header {
-            background: var(--dark);
+            background: rgba(15, 23, 42, 0.97);
+            backdrop-filter: blur(8px);
             color: var(--white);
-            padding: 0.9rem 5%;
+            padding: 0.85rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 3px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(37, 99, 235, 0.7);
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.2);
+            gap: 12px;
             flex-wrap: wrap;
-            gap: 10px;
         }
 
         .brand {
@@ -53,18 +65,19 @@
         }
 
         .brand img {
-            width: 46px;
-            height: 46px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             object-fit: contain;
             background: var(--white);
             padding: 3px;
             border: 2px solid var(--accent-sky);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
         }
 
         .brand h1 {
             color: var(--white);
-            font-size: 1.15rem;
+            font-size: 1.22rem;
             font-weight: 800;
         }
 
@@ -78,292 +91,693 @@
             display: block;
         }
 
-        .top-links {
+        nav {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
-        .btn-outline-blue {
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.93rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 3px;
+            transition: color 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--accent-sky);
+        }
+
+        .nav-events-btn {
+            background: rgba(96, 165, 250, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.5);
+            color: var(--primary-light) !important;
+            padding: 4px 12px;
+            border-radius: 7px;
+        }
+
+        .nav-events-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login-top {
             background: transparent;
             color: var(--accent-sky);
-            border: 1px solid var(--accent-sky);
+            border: 1.5px solid var(--accent-sky);
             padding: 6px 14px;
             border-radius: 7px;
-            text-decoration: none;
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
-            transition: 0.2s;
+            transition: 0.25s;
         }
 
-        .btn-outline-blue:hover {
+        .btn-login-top:hover {
             background: var(--primary);
             border-color: var(--primary);
             color: var(--white);
         }
 
-        .container {
-            max-width: 1180px;
-            margin: 2rem auto;
-            padding: 0 5%;
+        .btn-join-top {
+            background: linear-gradient(135deg, var(--primary), #3B82F6);
+            color: var(--white);
+            text-decoration: none;
+            padding: 7px 15px;
+            border-radius: 7px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            transition: 0.25s;
         }
 
-        .auth-box {
-            background: var(--white);
-            max-width: 420px;
-            margin: 3rem auto;
-            padding: 2rem;
-            border-radius: 14px;
-            border-top: 4px solid var(--primary);
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 55%, #172554 100%);
+            color: var(--white);
             text-align: center;
+            padding: 4.5rem 5%;
+            border-bottom: 4px solid var(--primary);
+            overflow: hidden;
         }
 
-        .auth-box input {
-            width: 100%;
-            padding: 11px 14px;
-            margin: 1rem 0;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
 
-        .panel-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 99, 235, 0.22);
+            border: 1px solid rgba(96, 165, 250, 0.5);
+            color: var(--primary-light);
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.1rem;
         }
 
-        .card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-top: 3px solid var(--primary);
-            border-radius: 14px;
-            padding: 1.5rem;
-            box-shadow: 0 5px 16px rgba(15, 23, 42, 0.04);
-        }
-
-        .card h3 {
-            color: var(--dark);
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-        }
-
-        .form-group {
+        .hero h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
             margin-bottom: 0.9rem;
         }
 
-        .form-group label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 0.3rem;
+        .hero h2 span {
+            color: var(--accent-sky);
         }
 
-        .form-group input[type="text"],
-        .form-group input[type="date"],
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.92rem;
-            background: var(--white);
+        .hero p {
+            color: #CBD5E1;
+            max-width: 690px;
+            margin: 0 auto 1.9rem;
+            font-size: 1.04rem;
         }
 
-        .form-group input[type="file"] {
-            width: 100%;
-            padding: 8px;
-            border: 1px dashed var(--primary);
-            border-radius: 8px;
-            background: #F8FAFC;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .form-group textarea {
-            min-height: 78px;
-            resize: vertical;
-        }
-
-        .preview-thumb {
-            margin-top: 8px;
-            width: 72px;
-            height: 72px;
-            border-radius: 10px;
-            object-fit: cover;
-            border: 1px solid var(--border);
-            display: none;
-        }
-
-        .btn-row {
+        .hero-btns {
             display: flex;
-            gap: 8px;
+            justify-content: center;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
         .btn-primary {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), #3B82F6);
             color: var(--white);
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
+            text-decoration: none;
+            padding: 11px 26px;
+            border-radius: 9px;
             font-weight: 800;
-            font-size: 0.92rem;
+            border: none;
             cursor: pointer;
+            display: inline-block;
+            font-size: 0.95rem;
         }
 
-        .btn-primary:hover {
-            background: var(--primary-hover);
+        .btn-events-hero {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1.5px solid var(--accent-sky);
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-weight: 800;
+            display: inline-block;
+            font-size: 0.95rem;
+            transition: 0.25s;
         }
 
-        .btn-secondary {
+        .btn-events-hero:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        section {
+            padding: 3rem 5%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .section-header-box {
+            margin-bottom: 1.5rem;
+        }
+
+        .sub-title {
+            font-size: 1.55rem;
+            color: var(--dark);
+            font-weight: 800;
+            padding-right: 14px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .sub-note {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 4px;
+            padding-right: 18px;
+        }
+
+        .tier-group {
+            margin-bottom: 2.2rem;
+        }
+
+        .tier-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--dark-2);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tier-heading::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: inline-block;
+        }
+
+        .leader-card {
+            background: var(--white);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            border-right: 5px solid var(--primary);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+            flex-wrap: wrap;
+        }
+
+        .vp-card {
+            border-right: 5px solid #0284C7;
+            background: linear-gradient(135deg, #FFFFFF, #F0F9FF);
+        }
+
+        .person-photo {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 3px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .person-placeholder {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dark), var(--primary-hover));
+            color: var(--white);
+            border: 3px solid var(--accent-sky);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .leader-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-hover);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 2px 12px;
+            border-radius: 999px;
+            margin-bottom: 0.45rem;
+        }
+
+        .leader-info h4 {
+            font-size: 1.35rem;
+            color: var(--dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .member-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 14px;
+            padding: 1.55rem 1.35rem;
+            text-align: center;
+            box-shadow: 0 5px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .member-card.main-tier {
+            border-top-color: var(--primary-hover);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+        }
+
+        .member-card .person-photo,
+        .member-card .person-placeholder {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 0.9rem;
+            font-size: 1.5rem;
+        }
+
+        .member-chip {
+            display: inline-block;
+            background: #EFF6FF;
+            color: var(--primary-hover);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 1px 10px;
+            border-radius: 999px;
+            margin-bottom: 0.45rem;
+        }
+
+        .events-toolbar {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.1rem 1.25rem;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .events-toolbar input[type="search"],
+        .events-toolbar input[type="date"] {
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            background: #F8FAFC;
+            color: var(--text);
+        }
+
+        .events-toolbar input[type="search"] {
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .btn-reset-filter {
             background: #E2E8F0;
             color: var(--dark);
             border: none;
-            padding: 10px 14px;
+            padding: 9px 14px;
             border-radius: 8px;
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
         }
 
-        .btn-edit {
-            background: var(--primary-hover);
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 16px rgba(15, 23, 42, 0.05);
+        }
+
+        .event-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .event-body {
+            padding: 1.25rem;
+        }
+
+        .event-date-badge {
+            display: inline-block;
+            background: #EFF6FF;
+            color: var(--primary-hover);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-body h4 {
+            color: var(--dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .event-body p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            white-space: pre-line;
+        }
+
+        .register-box {
+            background: linear-gradient(145deg, var(--dark), #172554);
             color: var(--white);
-            border: none;
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
+            padding: 2.4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            max-width: 680px;
+            margin: 0 auto;
         }
 
-        .btn-accept {
-            background: var(--success);
-            color: var(--white);
-            border: none;
-            padding: 5px 11px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
+        .register-box h3 {
+            color: var(--accent-sky);
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 0.4rem;
         }
 
-        .btn-accept:hover {
-            background: #047857;
+        .register-box p {
+            text-align: center;
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            margin-bottom: 1.4rem;
         }
 
-        .btn-email {
-            background: #0284C7;
-            color: var(--white);
-            border: none;
-            padding: 5px 11px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-email:hover {
-            background: #0369A1;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: var(--white);
-            border: none;
-            padding: 5px 11px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .table-actions {
+        .input-group-row {
             display: flex;
-            gap: 6px;
+            gap: 8px;
+            margin-bottom: 0.95rem;
             flex-wrap: wrap;
         }
 
-        .list-items {
-            margin-top: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
+        .input-group-row input {
+            flex: 1;
+            margin-bottom: 0 !important;
+            min-width: 200px;
         }
 
-        .list-item {
-            background: #F8FAFC;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.85rem 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
+        .register-box input,
+        .register-box textarea {
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 0.95rem;
+            border-radius: 8px;
+            border: 1.5px solid transparent;
+            font-size: 0.95rem;
         }
 
-        .list-item strong {
-            display: block;
-            color: var(--dark);
-            font-size: 0.96rem;
+        .register-box textarea {
+            min-height: 90px;
+            resize: vertical;
         }
 
-        .list-item small {
-            color: var(--muted);
-            font-size: 0.82rem;
-            display: block;
+        .btn-helper {
+            background: rgba(96, 165, 250, 0.2);
+            color: var(--primary-light);
+            border: 1px solid var(--accent-sky);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
-        .role-badge {
-            display: inline-block;
-            background: #DBEAFE;
-            color: #1E40AF;
-            font-size: 0.75rem;
+        .btn-helper:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-reason-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-sky);
+            border: 1px dashed var(--accent-sky);
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 0.9rem;
+            text-align: center;
+        }
+
+        .btn-reason-toggle:hover {
+            background: rgba(96, 165, 250, 0.2);
+        }
+
+        .register-box button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), #3B82F6);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
             font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 999px;
-            margin-top: 3px;
+            font-size: 1.02rem;
+            cursor: pointer;
         }
 
-        .item-actions {
+        .contact-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #F8FAFC, #EFF6FF);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.35rem;
             display: flex;
-            gap: 6px;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .icon-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--dark), var(--primary-hover));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
         }
 
-        .table-wrap {
-            overflow-x: auto;
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
         }
 
-        table {
+        .modal-card {
+            background: var(--white);
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 0.8rem;
+            max-width: 390px;
+            border-radius: 14px;
+            border-top: 4px solid var(--primary);
+            padding: 1.8rem;
+            position: relative;
         }
 
-        th, td {
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border);
-            text-align: right;
-            font-size: 0.9rem;
+        .modal-card input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 7px;
         }
 
-        th {
-            background: var(--dark);
-            color: var(--accent-sky);
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        /* نافذة الترحيب المزخرفة باللون الأزرق والبصمات */
+        .welcome-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeInWelcome 0.3s ease;
+        }
+
+        @keyframes fadeInWelcome {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .welcome-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(145deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+            color: #FFFFFF;
+            border-radius: 22px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 2px solid rgba(147, 197, 253, 0.65);
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.45), inset 0 0 0 6px rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            animation: popInWelcome 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes popInWelcome {
+            from { transform: scale(0.82); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .welcome-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.14;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2393C5FD' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M60 22c-20 0-34 15-34 36 0 23 13 40 34 40'/%3E%3Cpath d='M60 30c-15 0-27 12-27 28 0 19 10 33 27 33'/%3E%3Cpath d='M60 38c-11 0-19 9-19 20 0 14 7 25 19 25'/%3E%3Cpath d='M60 46c-6 0-11 5-11 12 0 9 4 17 11 17'/%3E%3Cpath d='M68 24c15 5 26 19 26 36 0 16-7 29-18 35'/%3E%3Cpath d='M68 33c11 4 18 14 18 27 0 12-5 22-12 27'/%3E%3Cpath d='M68 42c6 3 10 10 10 18 0 8-3 15-7 19'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 120px 120px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-fingerprint-badge {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 1.1rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 2px solid #93C5FD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 22px rgba(96, 165, 250, 0.55);
+        }
+
+        .welcome-ornament {
+            color: #93C5FD;
+            font-size: 0.95rem;
+            letter-spacing: 6px;
+            margin-bottom: 0.45rem;
+        }
+
+        .welcome-card h3 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 0.65rem;
+        }
+
+        .welcome-card p {
+            color: #DBEAFE;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-name-highlight {
+            color: #93C5FD;
             font-weight: 800;
         }
 
-        .empty-msg {
-            color: var(--muted);
+        .btn-welcome-close {
+            background: #FFFFFF;
+            color: #1D4ED8;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-welcome-close:hover {
+            background: #EFF6FF;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: var(--dark);
+            color: #94A3B8;
+            text-align: center;
+            padding: 1.35rem;
             font-size: 0.9rem;
-            padding: 0.6rem 0;
+            border-top: 2px solid rgba(37, 99, 235, 0.55);
+        }
+
+        footer span {
+            color: var(--accent-sky);
+            font-weight: 700;
         }
     </style>
 </head>
@@ -373,117 +787,164 @@
         <div class="brand">
             <img src="logo1.jpg" alt="شعار نادي بصمة مجتمع" onerror="this.style.display='none'">
             <div>
-                <h1>لوحة الإدارة السحابية • <span>نادي بصمة مجتمع</span></h1>
-                <small>متصل مباشرة بقاعدة البيانات • أي تعديل يظهر لجميع الزوار فوراً</small>
+                <h1>نادي <span>بصمة مجتمع</span></h1>
+                <small>جامعة سعيدة • بصمة وعي وعطاء</small>
             </div>
         </div>
 
-        <div class="top-links">
-            <a href="index.html" target="_blank" rel="noopener" class="btn-outline-blue">عرض الموقع العام</a>
-            <button id="logoutBtn" class="btn-outline-blue" style="display:none;" onclick="logoutAdmin()">تسجيل الخروج</button>
+        <nav>
+            <a href="#leader-section">الرئيس</a>
+            <a href="#members-section">الأعضاء</a>
+            <a href="#events-section" class="nav-events-btn">المناسبات</a>
+            <a href="#join">تسجيل جديد</a>
+            <a href="#contact">كيفية التواصل معنا</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn-login-top" onclick="openLogin()">تسجيل الدخول</button>
+            <a href="#join" class="btn-join-top">تسجيل جديد</a>
         </div>
     </header>
 
-    <div class="container">
-        <div id="authSection" class="auth-box">
-            <h2>دخول المشرف</h2>
-            <p style="color:var(--muted); font-size:0.9rem;">أدخل كلمة مرور لوحة الإدارة للمتابعة.</p>
-            <form onsubmit="unlockPanel(event)">
-                <input type="password" id="adminPassInput" placeholder="كلمة المرور" required>
-                <button type="submit" class="btn-primary" style="width:100%;">دخول إلى اللوحة</button>
-            </form>
-        </div>
-
-        <div id="adminDashboard" style="display:none;">
-            <div class="panel-grid">
-                <div class="card">
-                    <h3>بيانات الرئيس (قائد الفريق)</h3>
-                    <form id="leaderForm" onsubmit="saveLeader(event)">
-                        <div class="form-group">
-                            <label for="leaderName">الاسم واللقب</label>
-                            <input type="text" id="leaderName" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="leaderBio">نبذة تعريفية</label>
-                            <textarea id="leaderBio" required></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="leaderPhotoFile">اختر صورة الرئيس من الجهاز</label>
-                            <input type="file" id="leaderPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'leader')">
-                            <img id="leaderPreview" class="preview-thumb" alt="معاينة صورة الرئيس">
-                        </div>
-                        <button type="submit" id="saveLeaderBtn" class="btn-primary">حفظ بيانات الرئيس</button>
-                    </form>
-                </div>
-
-                <div class="card">
-                    <h3 id="memberFormTitle">إضافة عضو جديد</h3>
-                    <form id="memberForm" onsubmit="saveMember(event)">
-                        <input type="hidden" id="editingMemberId">
-                        <div class="form-group">
-                            <label for="memberName">اسم العضو</label>
-                            <input type="text" id="memberName" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="memberRole">الرتبة / الفئة</label>
-                            <select id="memberRole" required>
-                                <option value="vice_president">نائب الرئيس</option>
-                                <option value="main_member">عضو رئيسي</option>
-                                <option value="regular_member" selected>عضو عادي</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="memberBio">الدور أو النبذة</label>
-                            <input type="text" id="memberBio" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="memberPhotoFile">اختر صورة العضو من الجهاز (اختياري)</label>
-                            <input type="file" id="memberPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'member')">
-                            <img id="memberPreview" class="preview-thumb" alt="معاينة صورة العضو">
-                        </div>
-                        <div class="btn-row">
-                            <button type="submit" id="addMemberBtn" class="btn-primary">إضافة العضو</button>
-                            <button type="button" id="cancelEditMemberBtn" class="btn-secondary" style="display:none;" onclick="resetMemberForm()">إلغاء التعديل</button>
-                        </div>
-                    </form>
-                    <div id="membersListAdmin" class="list-items"></div>
-                </div>
-
-                <div class="card">
-                    <h3>إضافة مناسبة أو نشاط</h3>
-                    <form id="eventForm" onsubmit="addEvent(event)">
-                        <div class="form-group">
-                            <label for="eventTitle">عنوان المناسبة أو النشاط</label>
-                            <input type="text" id="eventTitle" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="eventDate">تاريخ المناسبة</label>
-                            <input type="date" id="eventDate" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="eventDesc">الوصف</label>
-                            <textarea id="eventDesc" required></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="eventPhotoFile">اختر صورة المناسبة من الجهاز (اختياري)</label>
-                            <input type="file" id="eventPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'event')">
-                            <img id="eventPreview" class="preview-thumb" alt="معاينة صورة المناسبة">
-                        </div>
-                        <button type="submit" id="addEventBtn" class="btn-primary">نشر المناسبة</button>
-                    </form>
-                    <div id="eventsListAdmin" class="list-items"></div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                    <h3>طلبات التسجيل الواردة من الزوار</h3>
-                    <button type="button" class="btn-outline-blue" style="color:var(--primary); border-color:var(--primary);" onclick="loadRegistrations()">تحديث القائمة</button>
-                </div>
-                <div id="registrationsContainer" class="table-wrap"></div>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">نادي بصمة مجتمع • جامعة سعيدة</div>
+            <h2>لكل منا <span>بصمة</span> تصنع أثراً في المجتمع</h2>
+            <p>مبادرة طلابية في جامعة سعيدة تجمع بين العمل التطوعي، التأطير العلمي، وخدمة المجتمع بروح جماعية.</p>
+            <div class="hero-btns">
+                <a href="#join" class="btn-primary">انضم إلى النادي واترك بصمتك</a>
+                <a href="#events-section" class="btn-events-hero">الانتقال إلى المناسبات</a>
             </div>
         </div>
     </div>
+
+    <section id="leader-section">
+        <div class="section-header-box">
+            <h3 class="sub-title">الرئيس (قائد الفريق)</h3>
+            <p class="sub-note">القيادة والتنسيق العام لمبادرات النادي</p>
+        </div>
+        <div id="leaderBox"><p style="color:var(--muted);">جاري تحميل بيانات الرئيس...</p></div>
+    </section>
+
+    <section id="members-section">
+        <div class="section-header-box">
+            <h3 class="sub-title">الهيكلة والأعضاء</h3>
+            <p class="sub-note">النائب، الأعضاء الرئيسيون، والأعضاء العاديون</p>
+        </div>
+        <div id="membersContainer"><p style="color:var(--muted);">جاري تحميل قائمة الأعضاء...</p></div>
+    </section>
+
+    <section id="events-section">
+        <div class="section-header-box">
+            <h3 class="sub-title">المناسبات والأنشطة</h3>
+            <p class="sub-note">مرتبة حسب التاريخ مع إمكانية البحث بالاسم أو التاريخ</p>
+        </div>
+
+        <div class="events-toolbar">
+            <input type="search" id="eventSearchName" placeholder="ابحث عن مناسبة بالاسم أو الوصف..." oninput="filterEvents()">
+            <input type="date" id="eventSearchDate" title="البحث بالتاريخ" onchange="filterEvents()">
+            <button type="button" class="btn-reset-filter" onclick="resetEventFilters()">إعادة ضبط</button>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+            <p style="color:var(--muted);">جاري تحميل المناسبات...</p>
+        </div>
+    </section>
+
+    <section id="join">
+        <div class="register-box">
+            <h3>تسجيل جديد</h3>
+            <p>املأ معلوماتك لتقديم طلب انضمام إلى النادي.</p>
+            <form id="registerForm">
+                <div class="input-group-row">
+                    <input type="text" id="regName" placeholder="الاسم واللقب" required>
+                    <button type="button" class="btn-helper" onclick="convertRegNameToFrench()">تحويل للفرنسية MAJUSCULE</button>
+                </div>
+                <input type="text" id="regMajor" placeholder="التخصص والمستوى الدراسي" required>
+                <input type="tel" id="regPhone" placeholder="رقم الهاتف" required>
+                <input type="email" id="regEmail" placeholder="البريد الإلكتروني (example@gmail.com)" required>
+
+                <button type="button" class="btn-reason-toggle" onclick="toggleReasonField()" dir="ltr">
+                    Pourquoi voulez-vous nous rejoindre ? (اضغط لكتابة السبب)
+                </button>
+                <div id="reasonWrapper" style="display:none;">
+                    <textarea id="regReason" dir="ltr" placeholder="Écrivez ici pourquoi vous voulez rejoindre le club..."></textarea>
+                </div>
+
+                <button type="submit" id="regSubmitBtn">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-section">
+            <div class="section-header-box">
+                <h3 class="sub-title">كيفية التواصل معنا</h3>
+                <p class="sub-note">تواصل مباشرة مع النادي عبر القنوات الرسمية</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon-badge">📞</div>
+                    <div>
+                        <small>رقم الهاتف</small>
+                        <strong>0664 78 79 60</strong>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon-badge">✉️</div>
+                    <div>
+                        <small>البريد الإلكتروني</small>
+                        <strong>clupbasmatelmoujtamaa@gmail.com</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-backdrop" id="loginModal">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeLogin()">✕</button>
+            <h3 style="margin-bottom:0.4rem;">تسجيل الدخول</h3>
+            <p style="color:var(--muted); font-size:0.88rem; margin-bottom:1rem;">أدخل بيانات الإدارة للدخول إلى لوحة التحكم.</p>
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="loginUser" placeholder="اسم المستخدم أو البريد" required>
+                <input type="password" id="loginPass" placeholder="كلمة المرور" required>
+                <button type="submit" class="btn-primary" style="width:100%;">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة الترحيب المزخرفة باللون الأزرق والبصمات -->
+    <div class="welcome-backdrop" id="welcomeModal">
+        <div class="welcome-card">
+            <div class="welcome-content">
+                <div class="welcome-fingerprint-badge">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                        <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                        <path d="M2 12a10 10 0 0 1 18-6"/>
+                        <path d="M2 16h.01"/>
+                        <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                        <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                        <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                        <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                    </svg>
+                </div>
+                <div class="welcome-ornament">✦ ❖ ✦</div>
+                <h3>مرحباً بك في النادي!</h3>
+                <p>
+                    شكراً لتسجيلك معنا يا <span id="welcomeUserName" class="welcome-name-highlight">عضونا الجديد</span>.<br>
+                    وصل طلبك إلى إدارة <strong>نادي بصمة مجتمع</strong>، ويسعدنا انضمامك لصناعة بصمة وأثر إيجابي معاً.
+                </p>
+                <button type="button" class="btn-welcome-close" onclick="closeWelcomeModal()">تم، شكراً</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><span>نادي بصمة مجتمع</span> • جامعة سعيدة</p>
+    </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -491,12 +952,10 @@
             getFirestore,
             doc,
             getDoc,
-            setDoc,
-            updateDoc,
             collection,
             getDocs,
             addDoc,
-            deleteDoc
+            serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -511,24 +970,11 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const ADMIN_PASS = '2026';
 
-        let currentLeaderPhoto = '';
-        let currentMemberPhoto = '';
-        let currentEventPhoto = '';
-        let cachedMembers = [];
-        let cachedRegistrations = [];
-
-        const ROLE_LABELS = {
-            vice_president: 'نائب الرئيس',
-            main_member: 'عضو رئيسي',
-            regular_member: 'عضو عادي'
-        };
-
-        const ROLE_ORDER = {
-            vice_president: 1,
-            main_member: 2,
-            regular_member: 3
+        const defaultLeader = {
+            name: "قائد الفريق",
+            bio: "تعريف بسيط بقائد الفريق ودوره في قيادة وتنسيق أنشطة النادي.",
+            photo: ""
         };
 
         const ARABIC_TO_LATIN = {
@@ -541,9 +987,9 @@
             ' ': ' ', '-': '-'
         };
 
-        function toFrenchMajuscule(arabicName = '') {
+        function toFrenchMajuscule(text = '') {
             let result = '';
-            for (const ch of arabicName.trim()) {
+            for (const ch of text.trim()) {
                 if (Object.prototype.hasOwnProperty.call(ARABIC_TO_LATIN, ch)) {
                     result += ARABIC_TO_LATIN[ch];
                 } else if (/[a-zA-Z0-9\s\-]/.test(ch)) {
@@ -553,388 +999,236 @@
             return result.replace(/\s+/g, ' ').trim().toUpperCase();
         }
 
-        function compressImage(file, maxWidth = 700, quality = 0.72) {
-            return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-                        if (width > maxWidth) {
-                            height = Math.round((height * maxWidth) / width);
-                            width = maxWidth;
-                        }
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
+        window.convertRegNameToFrench = function() {
+            const input = document.getElementById('regName');
+            const converted = toFrenchMajuscule(input.value);
+            if (converted) {
+                input.value = converted;
+                input.dir = 'ltr';
+            }
+        };
+
+        window.toggleReasonField = function() {
+            const wrapper = document.getElementById('reasonWrapper');
+            wrapper.style.display = wrapper.style.display === 'none' ? 'block' : 'none';
+            if (wrapper.style.display === 'block') {
+                document.getElementById('regReason').focus();
+            }
+        };
+
+        window.showWelcomeModal = function(name) {
+            document.getElementById('welcomeUserName').textContent = name || 'عضونا الجديد';
+            document.getElementById('welcomeModal').style.display = 'flex';
+        };
+
+        window.closeWelcomeModal = function() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        };
+
+        let allEvents = [];
+
+        function renderAvatar(person, fallbackChar) {
+            const initial = (person.name || fallbackChar).trim().charAt(0);
+            return person.photo
+                ? `<img src="${person.photo}" alt="${person.name}" class="person-photo">`
+                : `<div class="person-placeholder">${initial}</div>`;
+        }
+
+        function renderMemberCard(m, chipText, extraClass = '') {
+            return `
+                <div class="member-card ${extraClass}">
+                    ${renderAvatar(m, 'ع')}
+                    <span class="member-chip">${chipText}</span>
+                    <h4>${m.name}</h4>
+                    <p>${m.bio}</p>
+                </div>
+            `;
+        }
+
+        function renderEventsList(list) {
+            const grid = document.getElementById('eventsGrid');
+            if (!list || list.length === 0) {
+                grid.innerHTML = `<p style="color:var(--muted);">لا توجد مناسبات مطابقة للبحث حالياً.</p>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(ev => `
+                <div class="event-card">
+                    ${ev.photo ? `<img src="${ev.photo}" alt="${ev.title}" class="event-img">` : ''}
+                    <div class="event-body">
+                        ${ev.date ? `<span class="event-date-badge">📅 ${ev.date}</span>` : ''}
+                        <h4>${ev.title}</h4>
+                        <p>${ev.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.filterEvents = function() {
+            const nameQuery = document.getElementById('eventSearchName').value.trim().toLowerCase();
+            const dateQuery = document.getElementById('eventSearchDate').value;
+
+            const filtered = allEvents.filter(ev => {
+                const title = (ev.title || '').toLowerCase();
+                const desc = (ev.desc || '').toLowerCase();
+                const matchesName = !nameQuery || title.includes(nameQuery) || desc.includes(nameQuery);
+                const matchesDate = !dateQuery || ev.date === dateQuery;
+                return matchesName && matchesDate;
             });
-        }
 
-        window.handleFileSelect = async function(event, target) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const compressed = await compressImage(file);
-            if (target === 'leader') {
-                currentLeaderPhoto = compressed;
-                const img = document.getElementById('leaderPreview');
-                img.src = compressed;
-                img.style.display = 'block';
-            } else if (target === 'member') {
-                currentMemberPhoto = compressed;
-                const img = document.getElementById('memberPreview');
-                img.src = compressed;
-                img.style.display = 'block';
-            } else if (target === 'event') {
-                currentEventPhoto = compressed;
-                const img = document.getElementById('eventPreview');
-                img.src = compressed;
-                img.style.display = 'block';
-            }
+            renderEventsList(filtered);
         };
 
-        window.unlockPanel = function(e) {
-            e.preventDefault();
-            const pass = document.getElementById('adminPassInput').value.trim();
-            if (pass === ADMIN_PASS) {
-                sessionStorage.setItem('basmat_admin_auth', '1');
-                showDashboard();
-            } else {
-                alert('كلمة المرور غير صحيحة.');
-            }
+        window.resetEventFilters = function() {
+            document.getElementById('eventSearchName').value = '';
+            document.getElementById('eventSearchDate').value = '';
+            renderEventsList(allEvents);
         };
 
-        window.logoutAdmin = function() {
-            sessionStorage.removeItem('basmat_admin_auth');
-            location.reload();
-        };
-
-        async function showDashboard() {
-            document.getElementById('authSection').style.display = 'none';
-            document.getElementById('adminDashboard').style.display = 'block';
-            document.getElementById('logoutBtn').style.display = 'inline-block';
-            await loadAllData();
-        }
-
-        async function loadAllData() {
+        async function loadPublicSite() {
             try {
                 const leaderSnap = await getDoc(doc(db, "club_settings", "leader"));
-                if (leaderSnap.exists()) {
-                    const leader = leaderSnap.data();
-                    document.getElementById('leaderName').value = leader.name || '';
-                    document.getElementById('leaderBio').value = leader.bio || '';
-                    currentLeaderPhoto = leader.photo || '';
-                    if (currentLeaderPhoto) {
-                        const preview = document.getElementById('leaderPreview');
-                        preview.src = currentLeaderPhoto;
-                        preview.style.display = 'block';
+                const leader = leaderSnap.exists() ? leaderSnap.data() : defaultLeader;
+
+                document.getElementById('leaderBox').innerHTML = `
+                    <div class="leader-card">
+                        ${renderAvatar(leader, 'ر')}
+                        <div class="leader-info">
+                            <span class="leader-tag">الرئيس • قائد الفريق</span>
+                            <h4>${leader.name}</h4>
+                            <p>${leader.bio}</p>
+                        </div>
+                    </div>
+                `;
+
+                const membersSnap = await getDocs(collection(db, "members"));
+                const vicePresidents = [];
+                const mainMembers = [];
+                const regularMembers = [];
+
+                membersSnap.forEach(d => {
+                    const m = d.data();
+                    if (m.role === 'vice_president') {
+                        vicePresidents.push(m);
+                    } else if (m.role === 'main_member') {
+                        mainMembers.push(m);
+                    } else {
+                        regularMembers.push(m);
                     }
-                }
-                await renderAdminMembers();
-                await renderAdminEvents();
-                await window.loadRegistrations();
-            } catch (err) {
-                alert('تعذر الاتصال بقاعدة بيانات Firebase.');
-                console.error(err);
-            }
-        }
-
-        window.saveLeader = async function(e) {
-            e.preventDefault();
-            const btn = document.getElementById('saveLeaderBtn');
-            btn.disabled = true;
-            btn.textContent = 'جاري الحفظ...';
-            try {
-                await setDoc(doc(db, "club_settings", "leader"), {
-                    name: document.getElementById('leaderName').value.trim(),
-                    bio: document.getElementById('leaderBio').value.trim(),
-                    photo: currentLeaderPhoto
                 });
-                alert('تم حفظ بيانات الرئيس على السحابة بنجاح!');
-            } catch (err) {
-                alert('حدث خطأ أثناء الحفظ.');
-                console.error(err);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'حفظ بيانات الرئيس';
-            }
-        };
 
-        window.startEditMember = function(id) {
-            const member = cachedMembers.find(m => m.id === id);
-            if (!member) return;
+                let membersHtml = '';
 
-            document.getElementById('editingMemberId').value = member.id;
-            document.getElementById('memberName').value = member.name || '';
-            document.getElementById('memberRole').value = member.role || 'regular_member';
-            document.getElementById('memberBio').value = member.bio || '';
-            currentMemberPhoto = member.photo || '';
-
-            const preview = document.getElementById('memberPreview');
-            if (currentMemberPhoto) {
-                preview.src = currentMemberPhoto;
-                preview.style.display = 'block';
-            } else {
-                preview.style.display = 'none';
-            }
-
-            document.getElementById('memberFormTitle').textContent = 'تعديل بيانات العضو';
-            document.getElementById('addMemberBtn').textContent = 'حفظ التعديلات';
-            document.getElementById('cancelEditMemberBtn').style.display = 'inline-block';
-        };
-
-        window.resetMemberForm = function() {
-            document.getElementById('memberForm').reset();
-            document.getElementById('editingMemberId').value = '';
-            currentMemberPhoto = '';
-            document.getElementById('memberPreview').style.display = 'none';
-            document.getElementById('memberFormTitle').textContent = 'إضافة عضو جديد';
-            document.getElementById('addMemberBtn').textContent = 'إضافة العضو';
-            document.getElementById('cancelEditMemberBtn').style.display = 'none';
-        };
-
-        window.saveMember = async function(e) {
-            e.preventDefault();
-            const btn = document.getElementById('addMemberBtn');
-            const editId = document.getElementById('editingMemberId').value;
-            btn.disabled = true;
-            btn.textContent = editId ? 'جاري التعديل...' : 'جاري الإضافة...';
-
-            const payload = {
-                name: document.getElementById('memberName').value.trim(),
-                role: document.getElementById('memberRole').value,
-                bio: document.getElementById('memberBio').value.trim(),
-                photo: currentMemberPhoto
-            };
-
-            try {
-                if (editId) {
-                    await updateDoc(doc(db, "members", editId), payload);
-                } else {
-                    await addDoc(collection(db, "members"), payload);
+                if (vicePresidents.length > 0) {
+                    membersHtml += `
+                        <div class="tier-group">
+                            <h4 class="tier-heading">نائب الرئيس</h4>
+                            ${vicePresidents.map(vp => `
+                                <div class="leader-card vp-card" style="margin-bottom:1rem;">
+                                    ${renderAvatar(vp, 'ن')}
+                                    <div class="leader-info">
+                                        <span class="leader-tag">نائب الرئيس</span>
+                                        <h4>${vp.name}</h4>
+                                        <p>${vp.bio}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
                 }
-                resetMemberForm();
-                await renderAdminMembers();
-            } catch (err) {
-                alert('حدث خطأ أثناء حفظ بيانات العضو.');
-                console.error(err);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = editId ? 'حفظ التعديلات' : 'إضافة العضو';
-            }
-        };
 
-        window.deleteMember = async function(id) {
-            if (!confirm('هل أنت متأكد من حذف هذا العضو؟')) return;
-            await deleteDoc(doc(db, "members", id));
-            if (document.getElementById('editingMemberId').value === id) {
-                resetMemberForm();
-            }
-            await renderAdminMembers();
-        };
-
-        async function renderAdminMembers() {
-            const box = document.getElementById('membersListAdmin');
-            const snap = await getDocs(collection(db, "members"));
-            if (snap.empty) {
-                cachedMembers = [];
-                box.innerHTML = '<p class="empty-msg">لا توجد أعضاء مضافون بعد.</p>';
-                return;
-            }
-
-            cachedMembers = [];
-            snap.forEach(d => {
-                cachedMembers.push({ id: d.id, ...d.data() });
-            });
-
-            cachedMembers.sort((a, b) => (ROLE_ORDER[a.role] || 99) - (ROLE_ORDER[b.role] || 99));
-
-            let html = '';
-            cachedMembers.forEach(m => {
-                const roleText = ROLE_LABELS[m.role] || 'عضو عادي';
-                html += `
-                    <div class="list-item">
-                        <div>
-                            <strong>${m.name}</strong>
-                            <small>${m.bio}</small>
-                            <span class="role-badge">${roleText}</span>
-                        </div>
-                        <div class="item-actions">
-                            <button type="button" class="btn-edit" onclick="startEditMember('${m.id}')">تعديل</button>
-                            <button type="button" class="btn-danger" onclick="deleteMember('${m.id}')">حذف</button>
-                        </div>
-                    </div>
-                `;
-            });
-            box.innerHTML = html;
-        }
-
-        window.addEvent = async function(e) {
-            e.preventDefault();
-            const btn = document.getElementById('addEventBtn');
-            btn.disabled = true;
-            btn.textContent = 'جاري النشر...';
-            try {
-                await addDoc(collection(db, "events"), {
-                    title: document.getElementById('eventTitle').value.trim(),
-                    date: document.getElementById('eventDate').value,
-                    desc: document.getElementById('eventDesc').value.trim(),
-                    photo: currentEventPhoto
-                });
-                document.getElementById('eventForm').reset();
-                currentEventPhoto = '';
-                document.getElementById('eventPreview').style.display = 'none';
-                await renderAdminEvents();
-            } catch (err) {
-                alert('حدث خطأ أثناء نشر المناسبة.');
-                console.error(err);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'نشر المناسبة';
-            }
-        };
-
-        window.deleteEvent = async function(id) {
-            if (!confirm('هل أنت متأكد من حذف هذه المناسبة؟')) return;
-            await deleteDoc(doc(db, "events", id));
-            await renderAdminEvents();
-        };
-
-        async function renderAdminEvents() {
-            const box = document.getElementById('eventsListAdmin');
-            const snap = await getDocs(collection(db, "events"));
-            if (snap.empty) {
-                box.innerHTML = '<p class="empty-msg">لا توجد مناسبات مضافة بعد.</p>';
-                return;
-            }
-
-            const eventsArr = [];
-            snap.forEach(d => eventsArr.push({ id: d.id, ...d.data() }));
-            eventsArr.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-            let html = '';
-            eventsArr.forEach(ev => {
-                html += `
-                    <div class="list-item">
-                        <div>
-                            <strong>${ev.title}</strong>
-                            <small>${ev.date ? 'التاريخ: ' + ev.date + ' — ' : ''}${ev.desc.substring(0, 60)}...</small>
-                        </div>
-                        <button type="button" class="btn-danger" onclick="deleteEvent('${ev.id}')">حذف</button>
-                    </div>
-                `;
-            });
-            box.innerHTML = html;
-        }
-
-        window.loadRegistrations = async function() {
-            const container = document.getElementById('registrationsContainer');
-            const snap = await getDocs(collection(db, "registrations"));
-            if (snap.empty) {
-                cachedRegistrations = [];
-                container.innerHTML = '<p class="empty-msg">لا توجد طلبات تسجيل حالياً.</p>';
-                return;
-            }
-
-            cachedRegistrations = [];
-            snap.forEach(d => cachedRegistrations.push({ id: d.id, ...d.data() }));
-
-            let rows = '';
-            cachedRegistrations.forEach(item => {
-                rows += `
-                    <tr>
-                        <td>${item.name || ''}</td>
-                        <td>${item.major || ''}</td>
-                        <td>${item.phone || ''}</td>
-                        <td dir="ltr" style="text-align:right;">${item.email || '<span style="color:#DC2626;">غير متوفر</span>'}</td>
-                        <td dir="ltr" style="text-align:right;">${item.reason || '-'}</td>
-                        <td>${item.date || ''}</td>
-                        <td>
-                            <div class="table-actions">
-                                <button type="button" class="btn-accept" onclick="acceptMemberDirect('${item.id}')">قبول</button>
-                                <button type="button" class="btn-email" onclick="sendMemberEmailDirect('${item.id}')">إيميل</button>
-                                <button type="button" class="btn-danger" onclick="deleteReg('${item.id}')">حذف</button>
+                if (mainMembers.length > 0) {
+                    membersHtml += `
+                        <div class="tier-group">
+                            <h4 class="tier-heading">الأعضاء الرئيسيون</h4>
+                            <div class="members-grid">
+                                ${mainMembers.map(m => renderMemberCard(m, 'عضو رئيسي', 'main-tier')).join('')}
                             </div>
-                        </td>
-                    </tr>
-                `;
-            });
+                        </div>
+                    `;
+                }
 
-            container.innerHTML = `
-                <table>
-                    <thead>
-                        <tr>
-                            <th>الاسم واللقب</th>
-                            <th>التخصص والمستوى</th>
-                            <th>رقم الهاتف</th>
-                            <th>البريد الإلكتروني</th>
-                            <th>Pourquoi ?</th>
-                            <th>التاريخ</th>
-                            <th>إجراء</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rows}</tbody>
-                </table>
-            `;
-        };
+                if (regularMembers.length > 0) {
+                    membersHtml += `
+                        <div class="tier-group">
+                            <h4 class="tier-heading">الأعضاء العاديون</h4>
+                            <div class="members-grid">
+                                ${regularMembers.map(m => renderMemberCard(m, 'عضو')).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
 
-        window.acceptMemberDirect = async function(regId) {
-            const reg = cachedRegistrations.find(r => r.id === regId);
-            if (!reg) return;
+                if (!membersHtml) {
+                    membersHtml = `<p style="color:var(--muted);">لا توجد أعضاء مضافون بعد.</p>`;
+                }
 
-            const frenchName = (reg.frenchName || toFrenchMajuscule(reg.name || '') || (reg.name || '')).toUpperCase();
+                document.getElementById('membersContainer').innerHTML = membersHtml;
+
+                const eventsSnap = await getDocs(collection(db, "events"));
+                allEvents = [];
+                eventsSnap.forEach(d => allEvents.push(d.data()));
+                allEvents.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                renderEventsList(allEvents);
+
+            } catch (err) {
+                console.error("خطأ في قراءة البيانات:", err);
+                document.getElementById('leaderBox').innerHTML = `<p style="color:#DC2626;">تعذر تحميل البيانات من قاعدة البيانات.</p>`;
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('regSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'جاري الإرسال...';
+
+            const rawName = document.getElementById('regName').value.trim();
 
             try {
-                await addDoc(collection(db, "members"), {
-                    name: frenchName,
-                    arabicName: reg.name || '',
-                    email: reg.email || '',
-                    role: 'regular_member',
-                    bio: reg.major || 'عضو في النادي',
-                    photo: ''
+                await addDoc(collection(db, "registrations"), {
+                    name: rawName,
+                    frenchName: toFrenchMajuscule(rawName),
+                    major: document.getElementById('regMajor').value.trim(),
+                    phone: document.getElementById('regPhone').value.trim(),
+                    email: document.getElementById('regEmail').value.trim(),
+                    reason: document.getElementById('regReason').value.trim(),
+                    date: new Date().toLocaleDateString('ar-DZ'),
+                    createdAt: serverTimestamp()
                 });
-
-                await deleteDoc(doc(db, "registrations", regId));
-                await renderAdminMembers();
-                await window.loadRegistrations();
-                alert(`تم قبول "${frenchName}" وإضافته إلى الأعضاء.`);
+                showWelcomeModal(rawName);
+                this.reset();
+                document.getElementById('regName').dir = 'rtl';
+                document.getElementById('reasonWrapper').style.display = 'none';
             } catch (err) {
-                alert('حدث خطأ أثناء القبول.');
+                alert('حدث خطأ أثناء الإرسال.');
                 console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'إرسال الطلب';
+            }
+        });
+
+        window.openLogin = function() {
+            document.getElementById('loginModal').style.display = 'flex';
+        };
+
+        window.closeLogin = function() {
+            document.getElementById('loginModal').style.display = 'none';
+        };
+
+        window.handleLogin = function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('loginPass').value;
+            if (pass === '2026') {
+                sessionStorage.setItem('basmat_admin_auth', '1');
+                window.location.href = 'admin.html';
+            } else {
+                alert('كلمة مرور الإدارة غير صحيحة.');
             }
         };
 
-        window.sendMemberEmailDirect = function(regId) {
-            const reg = cachedRegistrations.find(r => r.id === regId);
-            if (!reg) return;
-
-            if (!reg.email) {
-                alert('هذا الطلب لا يحتوي على بريد إلكتروني.');
-                return;
-            }
-
-            const frenchName = (reg.frenchName || toFrenchMajuscule(reg.name || '') || (reg.name || '')).toUpperCase();
-            const subject = "نادي بصمة مجتمع - BASMAT EL MOUJTAMAA";
-            const body = `مرحباً ${frenchName}،\n\nتم قبول طلب انضمامك إلى نادي بصمة مجتمع (جامعة سعيدة).\nنسعد بانضمامك إلينا!\n\nنادي بصمة مجتمع`;
-            const mailtoUrl = `mailto:${encodeURIComponent(reg.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            window.open(mailtoUrl, '_blank', 'noopener');
-        };
-
-        window.deleteReg = async function(id) {
-            await deleteDoc(doc(db, "registrations", id));
-            await window.loadRegistrations();
-        };
-
-        if (sessionStorage.getItem('basmat_admin_auth') === '1') {
-            showDashboard();
-        }
+        loadPublicSite();
     </script>
 </body>
 </html>
