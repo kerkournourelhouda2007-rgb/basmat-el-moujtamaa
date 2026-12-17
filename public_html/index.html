@@ -67,7 +67,7 @@
         .brand img {
             width: 50px;
             height: 50px;
-            border-radius: 50%;
+            border-radius: 12px;
             object-fit: contain;
             background: var(--white);
             padding: 3px;
@@ -311,10 +311,11 @@
             background: linear-gradient(135deg, #FFFFFF, #F0F9FF);
         }
 
+        /* صور مربعة للرئيس والنائب والأعضاء */
         .person-photo {
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
+            width: 116px;
+            height: 116px;
+            border-radius: 14px;
             object-fit: cover;
             object-position: top;
             border: 3px solid var(--primary);
@@ -322,9 +323,9 @@
         }
 
         .person-placeholder {
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
+            width: 116px;
+            height: 116px;
+            border-radius: 14px;
             background: linear-gradient(135deg, var(--dark), var(--primary-hover));
             color: var(--white);
             border: 3px solid var(--accent-sky);
@@ -376,8 +377,9 @@
 
         .member-card .person-photo,
         .member-card .person-placeholder {
-            width: 88px;
-            height: 88px;
+            width: 108px;
+            height: 108px;
+            border-radius: 12px;
             margin: 0 auto 0.9rem;
             font-size: 1.5rem;
         }
@@ -434,7 +436,7 @@
 
         .events-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
             gap: 1.4rem;
         }
 
@@ -447,11 +449,30 @@
             box-shadow: 0 5px 16px rgba(15, 23, 42, 0.05);
         }
 
+        .event-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 4px;
+            background: #0F172A;
+            padding: 4px;
+        }
+
+        .event-gallery.single-photo {
+            grid-template-columns: 1fr;
+            padding: 0;
+        }
+
         .event-img {
             width: 100%;
-            height: 200px;
+            height: 190px;
             object-fit: cover;
             display: block;
+            border-radius: 6px;
+        }
+
+        .event-gallery.single-photo .event-img {
+            height: 205px;
+            border-radius: 0;
         }
 
         .event-body {
@@ -504,19 +525,6 @@
             margin-bottom: 1.4rem;
         }
 
-        .input-group-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 0.95rem;
-            flex-wrap: wrap;
-        }
-
-        .input-group-row input {
-            flex: 1;
-            margin-bottom: 0 !important;
-            min-width: 200px;
-        }
-
         .register-box input,
         .register-box textarea {
             width: 100%;
@@ -530,23 +538,6 @@
         .register-box textarea {
             min-height: 90px;
             resize: vertical;
-        }
-
-        .btn-helper {
-            background: rgba(96, 165, 250, 0.2);
-            color: var(--primary-light);
-            border: 1px solid var(--accent-sky);
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .btn-helper:hover {
-            background: var(--primary);
-            color: var(--white);
         }
 
         .btn-reason-toggle {
@@ -589,30 +580,43 @@
 
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.3rem;
         }
 
         .contact-card {
             background: linear-gradient(135deg, #F8FAFC, #EFF6FF);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 1.35rem;
+            padding: 1.3rem;
             display: flex;
             align-items: center;
             gap: 14px;
         }
 
+        .contact-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .contact-card strong {
+            color: var(--dark);
+            font-size: 0.98rem;
+            word-break: break-word;
+        }
+
         .icon-badge {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
             background: linear-gradient(135deg, var(--dark), var(--primary-hover));
             color: var(--white);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            font-size: 1.2rem;
         }
 
         .modal-backdrop {
@@ -712,7 +716,7 @@
             width: 78px;
             height: 78px;
             margin: 0 auto 1.1rem;
-            border-radius: 50%;
+            border-radius: 18px;
             background: rgba(255, 255, 255, 0.14);
             border: 2px solid #93C5FD;
             display: flex;
@@ -855,10 +859,7 @@
             <h3>تسجيل جديد</h3>
             <p>املأ معلوماتك لتقديم طلب انضمام إلى النادي.</p>
             <form id="registerForm">
-                <div class="input-group-row">
-                    <input type="text" id="regName" placeholder="الاسم واللقب" required>
-                    <button type="button" class="btn-helper" onclick="convertRegNameToFrench()">تحويل للفرنسية MAJUSCULE</button>
-                </div>
+                <input type="text" id="regName" placeholder="الاسم واللقب" required>
                 <input type="text" id="regMajor" placeholder="التخصص والمستوى الدراسي" required>
                 <input type="tel" id="regPhone" placeholder="رقم الهاتف" required>
                 <input type="email" id="regEmail" placeholder="البريد الإلكتروني (example@gmail.com)" required>
@@ -881,7 +882,7 @@
                 <h3 class="sub-title">كيفية التواصل معنا</h3>
                 <p class="sub-note">تواصل مباشرة مع النادي عبر القنوات الرسمية</p>
             </div>
-            <div class="contact-grid">
+            <div class="contact-grid" id="contactGrid">
                 <div class="contact-card">
                     <div class="icon-badge">📞</div>
                     <div>
@@ -894,6 +895,13 @@
                     <div>
                         <small>البريد الإلكتروني</small>
                         <strong>clupbasmatelmoujtamaa@gmail.com</strong>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon-badge">f</div>
+                    <div>
+                        <small>فيسبوك</small>
+                        <strong>نادي بصمة المجتمع</strong>
                     </div>
                 </div>
             </div>
@@ -975,35 +983,11 @@
             photo: ""
         };
 
-        const ARABIC_TO_LATIN = {
-            'ا': 'A', 'أ': 'A', 'إ': 'I', 'آ': 'AA', 'ى': 'A', 'ء': '',
-            'ب': 'B', 'ت': 'T', 'ث': 'TH', 'ج': 'DJ', 'ح': 'H', 'خ': 'KH',
-            'د': 'D', 'ذ': 'DH', 'ر': 'R', 'ز': 'Z', 'س': 'S', 'ش': 'CH',
-            'ص': 'S', 'ض': 'D', 'ط': 'T', 'ظ': 'Z', 'ع': 'A', 'غ': 'GH',
-            'ف': 'F', 'ق': 'Q', 'ك': 'K', 'ل': 'L', 'م': 'M', 'ن': 'N',
-            'ه': 'H', 'ة': 'A', 'و': 'OU', 'ؤ': 'OU', 'ي': 'I', 'ئ': 'I',
-            ' ': ' ', '-': '-'
-        };
-
-        function toFrenchMajuscule(text = '') {
-            let result = '';
-            for (const ch of text.trim()) {
-                if (Object.prototype.hasOwnProperty.call(ARABIC_TO_LATIN, ch)) {
-                    result += ARABIC_TO_LATIN[ch];
-                } else if (/[a-zA-Z0-9\s\-]/.test(ch)) {
-                    result += ch;
-                }
-            }
-            return result.replace(/\s+/g, ' ').trim().toUpperCase();
-        }
-
-        window.convertRegNameToFrench = function() {
-            const input = document.getElementById('regName');
-            const converted = toFrenchMajuscule(input.value);
-            if (converted) {
-                input.value = converted;
-                input.dir = 'ltr';
-            }
+        const defaultContact = {
+            phone: "0664 78 79 60",
+            email: "clupbasmatelmoujtamaa@gmail.com",
+            facebook: "نادي بصمة المجتمع",
+            instagram: ""
         };
 
         window.toggleReasonField = function() {
@@ -1043,6 +1027,19 @@
             `;
         }
 
+        function renderEventPhotos(ev) {
+            const photos = Array.isArray(ev.photos) && ev.photos.length > 0
+                ? ev.photos
+                : (ev.photo ? [ev.photo] : []);
+            if (photos.length === 0) return '';
+            const singleClass = photos.length === 1 ? 'single-photo' : '';
+            return `
+                <div class="event-gallery ${singleClass}">
+                    ${photos.map(src => `<img src="${src}" alt="${ev.title}" class="event-img">`).join('')}
+                </div>
+            `;
+        }
+
         function renderEventsList(list) {
             const grid = document.getElementById('eventsGrid');
             if (!list || list.length === 0) {
@@ -1052,7 +1049,7 @@
 
             grid.innerHTML = list.map(ev => `
                 <div class="event-card">
-                    ${ev.photo ? `<img src="${ev.photo}" alt="${ev.title}" class="event-img">` : ''}
+                    ${renderEventPhotos(ev)}
                     <div class="event-body">
                         ${ev.date ? `<span class="event-date-badge">📅 ${ev.date}</span>` : ''}
                         <h4>${ev.title}</h4>
@@ -1060,6 +1057,57 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        function renderContactSection(contact) {
+            const grid = document.getElementById('contactGrid');
+            const phone = contact.phone || defaultContact.phone;
+            const email = contact.email || defaultContact.email;
+            const facebook = (contact.facebook !== undefined ? contact.facebook : defaultContact.facebook).trim();
+            const instagram = (contact.instagram || '').trim();
+
+            let html = `
+                <div class="contact-card">
+                    <div class="icon-badge">📞</div>
+                    <div>
+                        <small>رقم الهاتف</small>
+                        <strong>${phone}</strong>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon-badge">✉️</div>
+                    <div>
+                        <small>البريد الإلكتروني</small>
+                        <strong>${email}</strong>
+                    </div>
+                </div>
+            `;
+
+            if (facebook) {
+                html += `
+                    <div class="contact-card">
+                        <div class="icon-badge">f</div>
+                        <div>
+                            <small>فيسبوك</small>
+                            <strong>${facebook}</strong>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (instagram) {
+                html += `
+                    <div class="contact-card">
+                        <div class="icon-badge">📷</div>
+                        <div>
+                            <small>إنستغرام</small>
+                            <strong>${instagram}</strong>
+                        </div>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
         }
 
         window.filterEvents = function() {
@@ -1098,6 +1146,10 @@
                         </div>
                     </div>
                 `;
+
+                const contactSnap = await getDoc(doc(db, "club_settings", "contact"));
+                const contact = contactSnap.exists() ? contactSnap.data() : defaultContact;
+                renderContactSection(contact);
 
                 const membersSnap = await getDocs(collection(db, "members"));
                 const vicePresidents = [];
@@ -1186,7 +1238,6 @@
             try {
                 await addDoc(collection(db, "registrations"), {
                     name: rawName,
-                    frenchName: toFrenchMajuscule(rawName),
                     major: document.getElementById('regMajor').value.trim(),
                     phone: document.getElementById('regPhone').value.trim(),
                     email: document.getElementById('regEmail').value.trim(),
@@ -1196,7 +1247,6 @@
                 });
                 showWelcomeModal(rawName);
                 this.reset();
-                document.getElementById('regName').dir = 'rtl';
                 document.getElementById('reasonWrapper').style.display = 'none';
             } catch (err) {
                 alert('حدث خطأ أثناء الإرسال.');
