@@ -95,7 +95,7 @@
         nav {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
@@ -103,7 +103,7 @@
             color: var(--white);
             text-decoration: none;
             font-size: 0.93rem;
-            font-weight: 500;
+            font-weight: 600;
             position: relative;
             padding-bottom: 3px;
             transition: color 0.25s;
@@ -111,6 +111,20 @@
 
         nav a:hover {
             color: var(--accent-sky);
+        }
+
+        .nav-events-btn {
+            background: rgba(96, 165, 250, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.5);
+            color: var(--primary-light) !important;
+            padding: 4px 12px;
+            border-radius: 7px;
+        }
+
+        .nav-events-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white) !important;
         }
 
         .header-actions {
@@ -204,6 +218,13 @@
             font-size: 1.04rem;
         }
 
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
         .btn-primary {
             background: linear-gradient(135deg, var(--primary), #3B82F6);
             color: var(--white);
@@ -215,6 +236,24 @@
             cursor: pointer;
             display: inline-block;
             font-size: 0.95rem;
+        }
+
+        .btn-events-hero {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1.5px solid var(--accent-sky);
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-weight: 800;
+            display: inline-block;
+            font-size: 0.95rem;
+            transition: 0.25s;
+        }
+
+        .btn-events-hero:hover {
+            background: var(--primary);
+            border-color: var(--primary);
         }
 
         section {
@@ -242,6 +281,29 @@
             padding-right: 18px;
         }
 
+        .tier-group {
+            margin-bottom: 2.2rem;
+        }
+
+        .tier-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--dark-2);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tier-heading::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: inline-block;
+        }
+
         .leader-card {
             background: var(--white);
             border: 1px solid rgba(37, 99, 235, 0.25);
@@ -253,6 +315,11 @@
             gap: 1.8rem;
             box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
             flex-wrap: wrap;
+        }
+
+        .vp-card {
+            border-right: 5px solid #0284C7;
+            background: linear-gradient(135deg, #FFFFFF, #F0F9FF);
         }
 
         .person-photo {
@@ -313,6 +380,11 @@
             box-shadow: 0 5px 16px rgba(15, 23, 42, 0.04);
         }
 
+        .member-card.main-tier {
+            border-top-color: var(--primary-hover);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+        }
+
         .member-card .person-photo,
         .member-card .person-placeholder {
             width: 88px;
@@ -330,6 +402,49 @@
             padding: 1px 10px;
             border-radius: 999px;
             margin-bottom: 0.45rem;
+        }
+
+        .events-toolbar {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.1rem 1.25rem;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .events-toolbar input[type="search"],
+        .events-toolbar input[type="date"] {
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            background: #F8FAFC;
+            color: var(--text);
+        }
+
+        .events-toolbar input[type="search"] {
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .btn-reset-filter {
+            background: #E2E8F0;
+            color: var(--dark);
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .btn-reset-filter:hover {
+            background: #CBD5E1;
         }
 
         .events-grid {
@@ -356,6 +471,17 @@
 
         .event-body {
             padding: 1.25rem;
+        }
+
+        .event-date-badge {
+            display: inline-block;
+            background: #EFF6FF;
+            color: var(--primary-hover);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
         }
 
         .event-body h4 {
@@ -517,9 +643,9 @@
         </div>
 
         <nav>
-            <a href="#leader-section">قائد الفريق</a>
+            <a href="#leader-section">الرئيس</a>
             <a href="#members-section">الأعضاء</a>
-            <a href="#events-section">الأنشطة</a>
+            <a href="#events-section" class="nav-events-btn">المناسبات</a>
             <a href="#join">تسجيل جديد</a>
             <a href="#contact">كيفية التواصل معنا</a>
         </nav>
@@ -535,32 +661,44 @@
             <div class="hero-badge">نادي بصمة مجتمع • جامعة سعيدة</div>
             <h2>لكل منا <span>بصمة</span> تصنع أثراً في المجتمع</h2>
             <p>مبادرة طلابية في جامعة سعيدة تجمع بين العمل التطوعي، التأطير العلمي، وخدمة المجتمع بروح جماعية.</p>
-            <a href="#join" class="btn-primary">انضم إلى النادي واترك بصمتك</a>
+            <div class="hero-btns">
+                <a href="#join" class="btn-primary">انضم إلى النادي واترك بصمتك</a>
+                <a href="#events-section" class="btn-events-hero">الانتقال إلى المناسبات</a>
+            </div>
         </div>
     </div>
 
     <section id="leader-section">
         <div class="section-header-box">
-            <h3 class="sub-title">قائد الفريق</h3>
+            <h3 class="sub-title">الرئيس (قائد الفريق)</h3>
             <p class="sub-note">القيادة والتنسيق العام لمبادرات النادي</p>
         </div>
-        <div id="leaderBox"><p style="color:var(--muted);">جاري تحميل بيانات قائد الفريق...</p></div>
+        <div id="leaderBox"><p style="color:var(--muted);">جاري تحميل بيانات الرئيس...</p></div>
     </section>
 
     <section id="members-section">
         <div class="section-header-box">
-            <h3 class="sub-title">الأعضاء</h3>
-            <p class="sub-note">شركاء البصمة والمبادرة داخل النادي</p>
+            <h3 class="sub-title">الهيكلة والأعضاء</h3>
+            <p class="sub-note">النائب، الأعضاء الرئيسيون، والأعضاء العاديون</p>
         </div>
-        <div class="members-grid" id="membersGrid"><p style="color:var(--muted);">جاري تحميل قائمة الأعضاء...</p></div>
+        <div id="membersContainer"><p style="color:var(--muted);">جاري تحميل قائمة الأعضاء...</p></div>
     </section>
 
-    <section id="events-section" style="display:none;">
+    <section id="events-section">
         <div class="section-header-box">
-            <h3 class="sub-title">الافتتاح والأنشطة</h3>
-            <p class="sub-note">محطات النادي وفعالياته</p>
+            <h3 class="sub-title">المناسبات والأنشطة</h3>
+            <p class="sub-note">مرتبة حسب التاريخ مع إمكانية البحث بالاسم أو التاريخ</p>
         </div>
-        <div class="events-grid" id="eventsGrid"></div>
+
+        <div class="events-toolbar">
+            <input type="search" id="eventSearchName" placeholder="ابحث عن مناسبة بالاسم أو الوصف..." oninput="filterEvents()">
+            <input type="date" id="eventSearchDate" title="البحث بالتاريخ" onchange="filterEvents()">
+            <button type="button" class="btn-reset-filter" onclick="resetEventFilters()">إعادة ضبط</button>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+            <p style="color:var(--muted);">جاري تحميل المناسبات...</p>
+        </div>
     </section>
 
     <section id="join">
@@ -649,69 +787,155 @@
             photo: ""
         };
 
-        const defaultMembers = [
-            {
-                name: "عضو الفريق",
-                bio: "تعريف بسيط بالعضو ومشاركته في مبادرات النادي.",
-                photo: ""
+        let allEvents = [];
+
+        function renderAvatar(person, fallbackChar) {
+            const initial = (person.name || fallbackChar).trim().charAt(0);
+            return person.photo
+                ? `<img src="${person.photo}" alt="${person.name}" class="person-photo">`
+                : `<div class="person-placeholder">${initial}</div>`;
+        }
+
+        function renderMemberCard(m, chipText, extraClass = '') {
+            return `
+                <div class="member-card ${extraClass}">
+                    ${renderAvatar(m, 'ع')}
+                    <span class="member-chip">${chipText}</span>
+                    <h4>${m.name}</h4>
+                    <p>${m.bio}</p>
+                </div>
+            `;
+        }
+
+        function renderEventsList(list) {
+            const grid = document.getElementById('eventsGrid');
+            if (!list || list.length === 0) {
+                grid.innerHTML = `<p style="color:var(--muted);">لا توجد مناسبات مطابقة للبحث حالياً.</p>`;
+                return;
             }
-        ];
+
+            grid.innerHTML = list.map(ev => `
+                <div class="event-card">
+                    ${ev.photo ? `<img src="${ev.photo}" alt="${ev.title}" class="event-img">` : ''}
+                    <div class="event-body">
+                        ${ev.date ? `<span class="event-date-badge">📅 ${ev.date}</span>` : ''}
+                        <h4>${ev.title}</h4>
+                        <p>${ev.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.filterEvents = function() {
+            const nameQuery = document.getElementById('eventSearchName').value.trim().toLowerCase();
+            const dateQuery = document.getElementById('eventSearchDate').value;
+
+            const filtered = allEvents.filter(ev => {
+                const title = (ev.title || '').toLowerCase();
+                const desc = (ev.desc || '').toLowerCase();
+                const matchesName = !nameQuery || title.includes(nameQuery) || desc.includes(nameQuery);
+                const matchesDate = !dateQuery || ev.date === dateQuery;
+                return matchesName && matchesDate;
+            });
+
+            renderEventsList(filtered);
+        };
+
+        window.resetEventFilters = function() {
+            document.getElementById('eventSearchName').value = '';
+            document.getElementById('eventSearchDate').value = '';
+            renderEventsList(allEvents);
+        };
 
         async function loadPublicSite() {
             try {
+                // 1. الرئيس كما هو
                 const leaderSnap = await getDoc(doc(db, "club_settings", "leader"));
                 const leader = leaderSnap.exists() ? leaderSnap.data() : defaultLeader;
-                const lInitial = (leader.name || 'ق').trim().charAt(0);
-                const lVisual = leader.photo
-                    ? `<img src="${leader.photo}" alt="${leader.name}" class="person-photo">`
-                    : `<div class="person-placeholder">${lInitial}</div>`;
 
                 document.getElementById('leaderBox').innerHTML = `
                     <div class="leader-card">
-                        ${lVisual}
+                        ${renderAvatar(leader, 'ر')}
                         <div class="leader-info">
-                            <span class="leader-tag">قائد الفريق</span>
+                            <span class="leader-tag">الرئيس • قائد الفريق</span>
                             <h4>${leader.name}</h4>
                             <p>${leader.bio}</p>
                         </div>
                     </div>
                 `;
 
+                // 2. الأعضاء مقسمون حسب الرتبة: نائب الرئيس -> أعضاء رئيسيون -> أعضاء عاديون
                 const membersSnap = await getDocs(collection(db, "members"));
-                let members = [];
-                membersSnap.forEach(d => members.push(d.data()));
-                if (members.length === 0) members = defaultMembers;
+                const vicePresidents = [];
+                const mainMembers = [];
+                const regularMembers = [];
 
-                document.getElementById('membersGrid').innerHTML = members.map(m => {
-                    const mInitial = (m.name || 'ع').trim().charAt(0);
-                    const mVisual = m.photo
-                        ? `<img src="${m.photo}" alt="${m.name}" class="person-photo">`
-                        : `<div class="person-placeholder">${mInitial}</div>`;
-                    return `
-                        <div class="member-card">
-                            ${mVisual}
-                            <span class="member-chip">عضو</span>
-                            <h4>${m.name}</h4>
-                            <p>${m.bio}</p>
+                membersSnap.forEach(d => {
+                    const m = d.data();
+                    if (m.role === 'vice_president') {
+                        vicePresidents.push(m);
+                    } else if (m.role === 'main_member') {
+                        mainMembers.push(m);
+                    } else {
+                        regularMembers.push(m);
+                    }
+                });
+
+                let membersHtml = '';
+
+                if (vicePresidents.length > 0) {
+                    membersHtml += `
+                        <div class="tier-group">
+                            <h4 class="tier-heading">نائب الرئيس</h4>
+                            ${vicePresidents.map(vp => `
+                                <div class="leader-card vp-card" style="margin-bottom:1rem;">
+                                    ${renderAvatar(vp, 'ن')}
+                                    <div class="leader-info">
+                                        <span class="leader-tag">نائب الرئيس</span>
+                                        <h4>${vp.name}</h4>
+                                        <p>${vp.bio}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
                         </div>
                     `;
-                }).join('');
+                }
 
-                const eventsSnap = await getDocs(collection(db, "events"));
-                let events = [];
-                eventsSnap.forEach(d => events.push(d.data()));
-                if (events.length > 0) {
-                    document.getElementById('events-section').style.display = 'block';
-                    document.getElementById('eventsGrid').innerHTML = events.map(ev => `
-                        <div class="event-card">
-                            ${ev.photo ? `<img src="${ev.photo}" alt="${ev.title}" class="event-img">` : ''}
-                            <div class="event-body">
-                                <h4>${ev.title}</h4>
-                                <p>${ev.desc}</p>
+                if (mainMembers.length > 0) {
+                    membersHtml += `
+                        <div class="tier-group">
+                            <h4 class="tier-heading">الأعضاء الرئيسيون</h4>
+                            <div class="members-grid">
+                                ${mainMembers.map(m => renderMemberCard(m, 'عضو رئيسي', 'main-tier')).join('')}
                             </div>
                         </div>
-                    `).join('');
+                    `;
                 }
+
+                if (regularMembers.length > 0) {
+                    membersHtml += `
+                        <div class="tier-group">
+                            <h4 class="tier-heading">الأعضاء العاديون</h4>
+                            <div class="members-grid">
+                                ${regularMembers.map(m => renderMemberCard(m, 'عضو')).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (!membersHtml) {
+                    membersHtml = `<p style="color:var(--muted);">لا توجد أعضاء مضافون بعد.</p>`;
+                }
+
+                document.getElementById('membersContainer').innerHTML = membersHtml;
+
+                // 3. المناسبات مرتبة حسب التاريخ (الأحدث أولاً)
+                const eventsSnap = await getDocs(collection(db, "events"));
+                allEvents = [];
+                eventsSnap.forEach(d => allEvents.push(d.data()));
+                allEvents.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                renderEventsList(allEvents);
+
             } catch (err) {
                 console.error("خطأ في قراءة البيانات:", err);
                 document.getElementById('leaderBox').innerHTML = `<p style="color:#DC2626;">تعذر تحميل البيانات من قاعدة البيانات.</p>`;
