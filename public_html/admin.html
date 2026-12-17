@@ -18,6 +18,7 @@
             --muted: #64748B;
             --border: #E2E8F0;
             --danger: #DC2626;
+            --success: #059669;
         }
 
         * {
@@ -104,7 +105,7 @@
         }
 
         .container {
-            max-width: 1120px;
+            max-width: 1160px;
             margin: 2rem auto;
             padding: 0 5%;
         }
@@ -163,12 +164,15 @@
         }
 
         .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group select,
         .form-group textarea {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
             font-size: 0.92rem;
+            background: var(--white);
         }
 
         .form-group input[type="file"] {
@@ -196,6 +200,12 @@
             display: none;
         }
 
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .btn-primary {
             background: var(--primary);
             color: var(--white);
@@ -209,6 +219,28 @@
 
         .btn-primary:hover {
             background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #E2E8F0;
+            color: var(--dark);
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: var(--success);
+            color: var(--white);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .btn-danger {
@@ -237,7 +269,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .list-item strong {
@@ -248,7 +280,25 @@
 
         .list-item small {
             color: var(--muted);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
+            display: block;
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1E40AF;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-top: 3px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
         table {
@@ -306,8 +356,9 @@
 
         <div id="adminDashboard" style="display:none;">
             <div class="panel-grid">
+                <!-- الرئيس (قائد الفريق) كما هو -->
                 <div class="card">
-                    <h3>بيانات قائد الفريق</h3>
+                    <h3>بيانات الرئيس (قائد الفريق)</h3>
                     <form id="leaderForm" onsubmit="saveLeader(event)">
                         <div class="form-group">
                             <label for="leaderName">الاسم واللقب</label>
@@ -318,20 +369,30 @@
                             <textarea id="leaderBio" required></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="leaderPhotoFile">اختر صورة قائد الفريق من الجهاز</label>
+                            <label for="leaderPhotoFile">اختر صورة الرئيس من الجهاز</label>
                             <input type="file" id="leaderPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'leader')">
-                            <img id="leaderPreview" class="preview-thumb" alt="معاينة صورة القائد">
+                            <img id="leaderPreview" class="preview-thumb" alt="معاينة صورة الرئيس">
                         </div>
-                        <button type="submit" id="saveLeaderBtn" class="btn-primary">حفظ قائد الفريق</button>
+                        <button type="submit" id="saveLeaderBtn" class="btn-primary">حفظ بيانات الرئيس</button>
                     </form>
                 </div>
 
+                <!-- الأعضاء (نائب الرئيس، أعضاء رئيسيون، أعضاء عاديون + تعديل وحذف) -->
                 <div class="card">
-                    <h3>إضافة عضو جديد</h3>
-                    <form id="memberForm" onsubmit="addMember(event)">
+                    <h3 id="memberFormTitle">إضافة عضو جديد</h3>
+                    <form id="memberForm" onsubmit="saveMember(event)">
+                        <input type="hidden" id="editingMemberId">
                         <div class="form-group">
                             <label for="memberName">اسم العضو</label>
                             <input type="text" id="memberName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberRole">الرتبة / الفئة</label>
+                            <select id="memberRole" required>
+                                <option value="vice_president">نائب الرئيس</option>
+                                <option value="main_member">عضو رئيسي</option>
+                                <option value="regular_member" selected>عضو عادي</option>
+                            </select>
                         </div>
                         <div class="form-group">
                             <label for="memberBio">الدور أو النبذة</label>
@@ -342,28 +403,36 @@
                             <input type="file" id="memberPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'member')">
                             <img id="memberPreview" class="preview-thumb" alt="معاينة صورة العضو">
                         </div>
-                        <button type="submit" id="addMemberBtn" class="btn-primary">إضافة العضو</button>
+                        <div class="btn-row">
+                            <button type="submit" id="addMemberBtn" class="btn-primary">إضافة العضو</button>
+                            <button type="button" id="cancelEditMemberBtn" class="btn-secondary" style="display:none;" onclick="resetMemberForm()">إلغاء التعديل</button>
+                        </div>
                     </form>
                     <div id="membersListAdmin" class="list-items"></div>
                 </div>
 
+                <!-- المناسبات والأنشطة مع التاريخ -->
                 <div class="card">
-                    <h3>إضافة نشاط أو إعلان افتتاح</h3>
+                    <h3>إضافة مناسبة أو نشاط</h3>
                     <form id="eventForm" onsubmit="addEvent(event)">
                         <div class="form-group">
-                            <label for="eventTitle">عنوان النشاط</label>
+                            <label for="eventTitle">عنوان المناسبة أو النشاط</label>
                             <input type="text" id="eventTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDate">تاريخ المناسبة</label>
+                            <input type="date" id="eventDate" required>
                         </div>
                         <div class="form-group">
                             <label for="eventDesc">الوصف</label>
                             <textarea id="eventDesc" required></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="eventPhotoFile">اختر صورة النشاط من الجهاز (اختياري)</label>
+                            <label for="eventPhotoFile">اختر صورة المناسبة من الجهاز (اختياري)</label>
                             <input type="file" id="eventPhotoFile" accept="image/*" onchange="handleFileSelect(event, 'event')">
-                            <img id="eventPreview" class="preview-thumb" alt="معاينة صورة النشاط">
+                            <img id="eventPreview" class="preview-thumb" alt="معاينة صورة المناسبة">
                         </div>
-                        <button type="submit" id="addEventBtn" class="btn-primary">نشر النشاط</button>
+                        <button type="submit" id="addEventBtn" class="btn-primary">نشر المناسبة</button>
                     </form>
                     <div id="eventsListAdmin" class="list-items"></div>
                 </div>
@@ -386,6 +455,7 @@
             doc,
             getDoc,
             setDoc,
+            updateDoc,
             collection,
             getDocs,
             addDoc,
@@ -409,6 +479,19 @@
         let currentLeaderPhoto = '';
         let currentMemberPhoto = '';
         let currentEventPhoto = '';
+        let cachedMembers = [];
+
+        const ROLE_LABELS = {
+            vice_president: 'نائب الرئيس',
+            main_member: 'عضو رئيسي',
+            regular_member: 'عضو عادي'
+        };
+
+        const ROLE_ORDER = {
+            vice_president: 1,
+            main_member: 2,
+            regular_member: 3
+        };
 
         function compressImage(file, maxWidth = 700, quality = 0.72) {
             return new Promise((resolve) => {
@@ -514,42 +597,86 @@
                     bio: document.getElementById('leaderBio').value.trim(),
                     photo: currentLeaderPhoto
                 });
-                alert('تم حفظ بيانات قائد الفريق على السحابة بنجاح!');
+                alert('تم حفظ بيانات الرئيس على السحابة بنجاح!');
             } catch (err) {
                 alert('حدث خطأ أثناء الحفظ.');
                 console.error(err);
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'حفظ قائد الفريق';
+                btn.textContent = 'حفظ بيانات الرئيس';
             }
         };
 
-        window.addMember = async function(e) {
+        window.startEditMember = function(id) {
+            const member = cachedMembers.find(m => m.id === id);
+            if (!member) return;
+
+            document.getElementById('editingMemberId').value = member.id;
+            document.getElementById('memberName').value = member.name || '';
+            document.getElementById('memberRole').value = member.role || 'regular_member';
+            document.getElementById('memberBio').value = member.bio || '';
+            currentMemberPhoto = member.photo || '';
+
+            const preview = document.getElementById('memberPreview');
+            if (currentMemberPhoto) {
+                preview.src = currentMemberPhoto;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+
+            document.getElementById('memberFormTitle').textContent = 'تعديل بيانات العضو';
+            document.getElementById('addMemberBtn').textContent = 'حفظ التعديلات';
+            document.getElementById('cancelEditMemberBtn').style.display = 'inline-block';
+        };
+
+        window.resetMemberForm = function() {
+            document.getElementById('memberForm').reset();
+            document.getElementById('editingMemberId').value = '';
+            currentMemberPhoto = '';
+            document.getElementById('memberPreview').style.display = 'none';
+            document.getElementById('memberFormTitle').textContent = 'إضافة عضو جديد';
+            document.getElementById('addMemberBtn').textContent = 'إضافة العضو';
+            document.getElementById('cancelEditMemberBtn').style.display = 'none';
+        };
+
+        window.saveMember = async function(e) {
             e.preventDefault();
             const btn = document.getElementById('addMemberBtn');
+            const editId = document.getElementById('editingMemberId').value;
             btn.disabled = true;
-            btn.textContent = 'جاري الإضافة...';
+            btn.textContent = editId ? 'جاري التعديل...' : 'جاري الإضافة...';
+
+            const payload = {
+                name: document.getElementById('memberName').value.trim(),
+                role: document.getElementById('memberRole').value,
+                bio: document.getElementById('memberBio').value.trim(),
+                photo: currentMemberPhoto
+            };
+
             try {
-                await addDoc(collection(db, "members"), {
-                    name: document.getElementById('memberName').value.trim(),
-                    bio: document.getElementById('memberBio').value.trim(),
-                    photo: currentMemberPhoto
-                });
-                document.getElementById('memberForm').reset();
-                currentMemberPhoto = '';
-                document.getElementById('memberPreview').style.display = 'none';
+                if (editId) {
+                    await updateDoc(doc(db, "members", editId), payload);
+                } else {
+                    await addDoc(collection(db, "members"), payload);
+                }
+                resetMemberForm();
                 await renderAdminMembers();
             } catch (err) {
-                alert('حدث خطأ أثناء إضافة العضو.');
+                alert('حدث خطأ أثناء حفظ بيانات العضو.');
                 console.error(err);
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'إضافة العضو';
+                btn.textContent = editId ? 'حفظ التعديلات' : 'إضافة العضو';
             }
         };
 
         window.deleteMember = async function(id) {
+            if (!confirm('هل أنت متأكد من حذف هذا العضو؟')) return;
             await deleteDoc(doc(db, "members", id));
+            if (document.getElementById('editingMemberId').value === id) {
+                resetMemberForm();
+            }
             await renderAdminMembers();
         };
 
@@ -557,19 +684,32 @@
             const box = document.getElementById('membersListAdmin');
             const snap = await getDocs(collection(db, "members"));
             if (snap.empty) {
+                cachedMembers = [];
                 box.innerHTML = '<p class="empty-msg">لا توجد أعضاء مضافون بعد.</p>';
                 return;
             }
-            let html = '';
+
+            cachedMembers = [];
             snap.forEach(d => {
-                const m = d.data();
+                cachedMembers.push({ id: d.id, ...d.data() });
+            });
+
+            cachedMembers.sort((a, b) => (ROLE_ORDER[a.role] || 99) - (ROLE_ORDER[b.role] || 99));
+
+            let html = '';
+            cachedMembers.forEach(m => {
+                const roleText = ROLE_LABELS[m.role] || 'عضو عادي';
                 html += `
                     <div class="list-item">
                         <div>
                             <strong>${m.name}</strong>
                             <small>${m.bio}</small>
+                            <span class="role-badge">${roleText}</span>
                         </div>
-                        <button type="button" class="btn-danger" onclick="deleteMember('${d.id}')">حذف</button>
+                        <div class="item-actions">
+                            <button type="button" class="btn-edit" onclick="startEditMember('${m.id}')">تعديل</button>
+                            <button type="button" class="btn-danger" onclick="deleteMember('${m.id}')">حذف</button>
+                        </div>
                     </div>
                 `;
             });
@@ -584,6 +724,7 @@
             try {
                 await addDoc(collection(db, "events"), {
                     title: document.getElementById('eventTitle').value.trim(),
+                    date: document.getElementById('eventDate').value,
                     desc: document.getElementById('eventDesc').value.trim(),
                     photo: currentEventPhoto
                 });
@@ -592,15 +733,16 @@
                 document.getElementById('eventPreview').style.display = 'none';
                 await renderAdminEvents();
             } catch (err) {
-                alert('حدث خطأ أثناء نشر النشاط.');
+                alert('حدث خطأ أثناء نشر المناسبة.');
                 console.error(err);
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'نشر النشاط';
+                btn.textContent = 'نشر المناسبة';
             }
         };
 
         window.deleteEvent = async function(id) {
+            if (!confirm('هل أنت متأكد من حذف هذه المناسبة؟')) return;
             await deleteDoc(doc(db, "events", id));
             await renderAdminEvents();
         };
@@ -609,19 +751,23 @@
             const box = document.getElementById('eventsListAdmin');
             const snap = await getDocs(collection(db, "events"));
             if (snap.empty) {
-                box.innerHTML = '<p class="empty-msg">لا توجد أنشطة مضافة بعد.</p>';
+                box.innerHTML = '<p class="empty-msg">لا توجد مناسبات مضافة بعد.</p>';
                 return;
             }
+
+            const eventsArr = [];
+            snap.forEach(d => eventsArr.push({ id: d.id, ...d.data() }));
+            eventsArr.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
             let html = '';
-            snap.forEach(d => {
-                const ev = d.data();
+            eventsArr.forEach(ev => {
                 html += `
                     <div class="list-item">
                         <div>
                             <strong>${ev.title}</strong>
-                            <small>${ev.desc.substring(0, 65)}...</small>
+                            <small>${ev.date ? 'التاريخ: ' + ev.date + ' — ' : ''}${ev.desc.substring(0, 60)}...</small>
                         </div>
-                        <button type="button" class="btn-danger" onclick="deleteEvent('${d.id}')">حذف</button>
+                        <button type="button" class="btn-danger" onclick="deleteEvent('${ev.id}')">حذف</button>
                     </div>
                 `;
             });
